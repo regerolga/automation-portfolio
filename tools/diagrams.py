@@ -238,14 +238,15 @@ D["competitive-one-pager"] = ("Competitive one-pager in hours", [
 ], [("d", "t"), ("d", "b"), ("t", "c"), ("b", "c"), ("c", "o")],
     "Built to be talked over: charts for the reader, the narrative stays with the presenter.")
 
-D["ad-account-audit"] = ("Ad account audit", [
-    [("acc", "src", "Read-only access|to the ad account")],
-    [("tr", "step", "Tracking|what counts as a conversion"), ("st", "step", "Structure|campaigns · targeting"),
-     ("bd", "step", "Bidding & budget|pacing, learning limits"), ("q", "step", "Queries & creatives|waste, fatigue")],
-    [("sv", "human", "Severity|critical · high · quick win")],
-    [("rp", "out", "Report|finding → fix → effort")],
-], [("acc", "tr"), ("acc", "st"), ("acc", "bd"), ("acc", "q"), ("tr", "sv"), ("st", "sv"), ("bd", "sv"), ("q", "sv"), ("sv", "rp")],
-    "Tracking goes first: every other finding depends on what the account is optimising toward.")
+D["ad-account-audit"] = ("Two-step ad audit", [
+    [("site", "src", "Website + market|no access needed yet")],
+    [("lib", "src", "Ad libraries|Meta · Google Transparency"), ("serp", "src", "5 live searches|who wins the queries"),
+     ("comp", "ai", "Competitors|sub-agent, sourced table")],
+    [("d1", "out", "Step 1 document|4 findings · SWOT|5 tests with stop rules")],
+    [("acc", "human", "View access|+ funnel numbers")],
+    [("d2", "out", "Step 2 audit|structure · tracking · cost per|step · kill/scale ad map")],
+], [("site", "lib"), ("site", "serp"), ("site", "comp"), ("lib", "d1"), ("serp", "d1"), ("comp", "d1"), ("d1", "acc"), ("acc", "d2")],
+    "Every finding is an observed fact with a consequence, dated, with its source.")
 
 D["weekly-paid-dashboard-from-exports"] = ("Weekly paid dashboard from exports + decision log", [
     [("ex", "src", "Ad platform export|uploaded Monday"), ("wa", "src", "Web analytics|via connector, daily")],
