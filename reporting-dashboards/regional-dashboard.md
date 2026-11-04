@@ -1,5 +1,7 @@
 # Regional paid-media dashboard (Apps Script)
 
+![Flow](../assets/diagrams/regional-dashboard.svg)
+
 Moved off Make.com when the operations budget became the constraint.
 
 - **Daily time-driven trigger** pulls from the Windsor.ai REST API into one tab per region (US / Europe / LATAM).

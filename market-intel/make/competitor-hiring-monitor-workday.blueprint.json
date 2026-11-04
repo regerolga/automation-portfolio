@@ -1,0 +1,587 @@
+{
+  "flow": [
+    {
+      "id": 1,
+      "mapper": null,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 10,
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "gzip": true,
+                "timeout": "",
+                "useMtls": false,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "serializeUrl": false,
+                "shareCookies": false,
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "followAllRedirects": true,
+                "rejectUnauthorized": true,
+                "url": "https://careers.competitor-a.example/api/v1/jobs/search",
+                "data": "{\"keyword\": \"\", \"location_codes\": [\"<LOCATION_CODE>\"], \"limit\": 300, \"offset\": 0}",
+                "method": "post",
+                "headers": [],
+                "authPass": "",
+                "authUser": ""
+              },
+              "module": "http:ActionSendData",
+              "onerror": [
+                {
+                  "id": 100,
+                  "module": "builtin:Ignore",
+                  "version": 1
+                }
+              ],
+              "version": 3,
+              "parameters": {
+                "handleErrors": false,
+                "useNewZLibDeCompress": true
+              },
+              "metadata": {
+                "designer": {
+                  "x": 300,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 11,
+              "mapper": {
+                "array": "{{10.data.jobs}}"
+              },
+              "module": "builtin:BasicFeeder",
+              "version": 1,
+              "parameters": {},
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 12,
+              "mapper": {
+                "key": "competitor-a|{{lower(11.title)}}|{{lower(11.location)}}"
+              },
+              "module": "datastore:ExistRecord",
+              "version": 1,
+              "parameters": {
+                "datastore": 0
+              },
+              "filter": {
+                "name": "CompetitorA: marketing role, not an internship",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{replace(replace(replace(replace(replace(replace(replace(lower(11.title); \"/marketing/g\"; \"KWOK\"); \"/growth/g\"; \"KWOK\"); \"/performance/g\"; \"KWOK\"); \"/paid/g\"; \"KWOK\"); \"/demand gen/g\"; \"KWOK\"); \"/acquisition/g\"; \"KWOK\"); \"/campaign/g\"; \"KWOK\")}}",
+                      "b": "KWOK",
+                      "o": "text:contain"
+                    },
+                    {
+                      "a": "{{replace(replace(replace(replace(replace(replace(replace(lower(11.title); \"/internship/g\"; \"ZZBAD\"); \"/intern,/g\"; \"ZZBAD\"); \"/working student/g\"; \"ZZBAD\"); \"/werkstudent/g\"; \"ZZBAD\"); \"/praktik/g\"; \"ZZBAD\"); \"/apprentice/g\"; \"ZZBAD\"); \"/trainee/g\"; \"ZZBAD\")}}",
+                      "b": "ZZBAD",
+                      "o": "text:notcontain"
+                    }
+                  ]
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 14,
+              "filter": {
+                "name": "New posting only",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{12.exist}}",
+                      "b": "true",
+                      "o": "text:notequal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "mode": "select",
+                "values": {
+                  "0": "{{formatDate(now; \"YYYY-MM-DD\")}}",
+                  "1": "CompetitorA",
+                  "2": "{{11.title}}",
+                  "3": "{{11.location}}",
+                  "4": "Custom API",
+                  "5": "https://careers.competitor-a.example/jobs/{{11.id}}",
+                  "6": "New"
+                },
+                "sheetId": "Competitor roles",
+                "spreadsheetId": "<SPREADSHEET_ID>",
+                "includesHeaders": true,
+                "insertDataOption": "INSERT_ROWS",
+                "useColumnHeaders": false,
+                "valueInputOption": "USER_ENTERED",
+                "insertUnformatted": false
+              },
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": 0
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 15,
+              "mapper": {
+                "key": "competitor-a|{{lower(11.title)}}|{{lower(11.location)}}",
+                "overwrite": true
+              },
+              "module": "datastore:AddRecord",
+              "version": 1,
+              "parameters": {
+                "datastore": 0
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1500,
+                  "y": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 20,
+              "mapper": {
+                "array": "{{split(\"0;20;40\"; \";\")}}"
+              },
+              "module": "builtin:BasicFeeder",
+              "version": 1,
+              "parameters": {},
+              "metadata": {
+                "designer": {
+                  "x": 300,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 21,
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "gzip": true,
+                "timeout": "",
+                "useMtls": false,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "serializeUrl": false,
+                "shareCookies": false,
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "followAllRedirects": true,
+                "rejectUnauthorized": true,
+                "url": "https://competitorb.wd5.myworkdayjobs.com/wday/cxs/competitorb/CompetitorB_Careers/jobs",
+                "data": "{\"appliedFacets\":{},\"limit\":20,\"offset\":{{20.value}},\"searchText\":\"marketing\"}",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "authPass": "",
+                "authUser": ""
+              },
+              "module": "http:ActionSendData",
+              "onerror": [
+                {
+                  "id": 111,
+                  "module": "builtin:Ignore",
+                  "version": 1
+                }
+              ],
+              "version": 3,
+              "parameters": {
+                "handleErrors": false,
+                "useNewZLibDeCompress": true
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 22,
+              "mapper": {
+                "array": "{{21.data.jobPostings}}"
+              },
+              "module": "builtin:BasicFeeder",
+              "version": 1,
+              "parameters": {},
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 23,
+              "mapper": {
+                "key": "competitorb|{{lower(22.title)}}|{{lower(22.locationsText)}}"
+              },
+              "module": "datastore:ExistRecord",
+              "version": 1,
+              "parameters": {
+                "datastore": 0
+              },
+              "filter": {
+                "name": "CompetitorB: marketing role, not an internship, not outside Europe",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{replace(replace(replace(replace(replace(replace(replace(lower(22.title); \"/marketing/g\"; \"KWOK\"); \"/growth/g\"; \"KWOK\"); \"/performance/g\"; \"KWOK\"); \"/paid/g\"; \"KWOK\"); \"/demand gen/g\"; \"KWOK\"); \"/acquisition/g\"; \"KWOK\"); \"/campaign/g\"; \"KWOK\")}}",
+                      "b": "KWOK",
+                      "o": "text:contain"
+                    },
+                    {
+                      "a": "{{replace(replace(replace(replace(replace(replace(replace(lower(22.title); \"/internship/g\"; \"ZZBAD\"); \"/intern,/g\"; \"ZZBAD\"); \"/working student/g\"; \"ZZBAD\"); \"/werkstudent/g\"; \"ZZBAD\"); \"/praktik/g\"; \"ZZBAD\"); \"/apprentice/g\"; \"ZZBAD\"); \"/trainee/g\"; \"ZZBAD\")}}",
+                      "b": "ZZBAD",
+                      "o": "text:notcontain"
+                    },
+                    {
+                      "a": "{{replace(replace(replace(replace(replace(replace(replace(replace(lower(22.locationsText); \"/united states/g\"; \"ZZGEO\"); \"/us -/g\"; \"ZZGEO\"); \"/india/g\"; \"ZZGEO\"); \"/singapore/g\"; \"ZZGEO\"); \"/australia/g\"; \"ZZGEO\"); \"/canada/g\"; \"ZZGEO\"); \"/brazil/g\"; \"ZZGEO\"); \"/japan/g\"; \"ZZGEO\")}}",
+                      "b": "ZZGEO",
+                      "o": "text:notcontain"
+                    }
+                  ]
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 25,
+              "filter": {
+                "name": "New posting only",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{23.exist}}",
+                      "b": "true",
+                      "o": "text:notequal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "mode": "select",
+                "values": {
+                  "0": "{{formatDate(now; \"YYYY-MM-DD\")}}",
+                  "1": "CompetitorB",
+                  "2": "{{22.title}}",
+                  "3": "{{22.locationsText}}",
+                  "4": "Workday",
+                  "5": "https://competitorb.wd5.myworkdayjobs.com/CompetitorB_Careers{{22.externalPath}}",
+                  "6": "New"
+                },
+                "sheetId": "Competitor roles",
+                "spreadsheetId": "<SPREADSHEET_ID>",
+                "includesHeaders": true,
+                "insertDataOption": "INSERT_ROWS",
+                "useColumnHeaders": false,
+                "valueInputOption": "USER_ENTERED",
+                "insertUnformatted": false
+              },
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": 0
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1500,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 26,
+              "mapper": {
+                "key": "competitorb|{{lower(22.title)}}|{{lower(22.locationsText)}}",
+                "overwrite": true
+              },
+              "module": "datastore:AddRecord",
+              "version": 1,
+              "parameters": {
+                "datastore": 0
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1800,
+                  "y": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 30,
+              "mapper": {
+                "array": "{{split(\"0;20;40;60\"; \";\")}}"
+              },
+              "module": "builtin:BasicFeeder",
+              "version": 1,
+              "parameters": {},
+              "filter": {
+                "name": "Run this route on Mondays only",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{formatDate(now; \"dddd\")}}",
+                      "b": "Monday",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 300,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 31,
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "gzip": true,
+                "timeout": "",
+                "useMtls": false,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "serializeUrl": false,
+                "shareCookies": false,
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "followAllRedirects": true,
+                "rejectUnauthorized": true,
+                "url": "https://competitorc.wd5.myworkdayjobs.com/wday/cxs/competitorc/CompetitorC_External/jobs",
+                "data": "{\"appliedFacets\":{\"locationHierarchy1\":[\"<WORKDAY_LOCATION_FACET_ID>\"]},\"limit\":20,\"offset\":{{30.value}},\"searchText\":\"marketing\"}",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "authPass": "",
+                "authUser": ""
+              },
+              "module": "http:ActionSendData",
+              "onerror": [
+                {
+                  "id": 112,
+                  "module": "builtin:Ignore",
+                  "version": 1
+                }
+              ],
+              "version": 3,
+              "parameters": {
+                "handleErrors": false,
+                "useNewZLibDeCompress": true
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 32,
+              "mapper": {
+                "array": "{{31.data.jobPostings}}"
+              },
+              "module": "builtin:BasicFeeder",
+              "version": 1,
+              "parameters": {},
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 33,
+              "mapper": {
+                "key": "competitorc|{{lower(32.title)}}|{{lower(32.locationsText)}}"
+              },
+              "module": "datastore:ExistRecord",
+              "version": 1,
+              "parameters": {
+                "datastore": 0
+              },
+              "filter": {
+                "name": "CompetitorC: marketing role, not an internship, not outside Europe",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{replace(replace(replace(replace(replace(replace(replace(lower(32.title); \"/marketing/g\"; \"KWOK\"); \"/growth/g\"; \"KWOK\"); \"/performance/g\"; \"KWOK\"); \"/paid/g\"; \"KWOK\"); \"/demand gen/g\"; \"KWOK\"); \"/acquisition/g\"; \"KWOK\"); \"/campaign/g\"; \"KWOK\")}}",
+                      "b": "KWOK",
+                      "o": "text:contain"
+                    },
+                    {
+                      "a": "{{replace(replace(replace(replace(replace(replace(replace(lower(32.title); \"/internship/g\"; \"ZZBAD\"); \"/intern,/g\"; \"ZZBAD\"); \"/working student/g\"; \"ZZBAD\"); \"/werkstudent/g\"; \"ZZBAD\"); \"/praktik/g\"; \"ZZBAD\"); \"/apprentice/g\"; \"ZZBAD\"); \"/trainee/g\"; \"ZZBAD\")}}",
+                      "b": "ZZBAD",
+                      "o": "text:notcontain"
+                    },
+                    {
+                      "a": "{{replace(replace(replace(replace(replace(replace(replace(replace(lower(32.locationsText); \"/united states/g\"; \"ZZGEO\"); \"/us -/g\"; \"ZZGEO\"); \"/india/g\"; \"ZZGEO\"); \"/singapore/g\"; \"ZZGEO\"); \"/australia/g\"; \"ZZGEO\"); \"/canada/g\"; \"ZZGEO\"); \"/brazil/g\"; \"ZZGEO\"); \"/japan/g\"; \"ZZGEO\")}}",
+                      "b": "ZZGEO",
+                      "o": "text:notcontain"
+                    }
+                  ]
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 35,
+              "filter": {
+                "name": "New posting only",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{33.exist}}",
+                      "b": "true",
+                      "o": "text:notequal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "mode": "select",
+                "values": {
+                  "0": "{{formatDate(now; \"YYYY-MM-DD\")}}",
+                  "1": "CompetitorC",
+                  "2": "{{32.title}}",
+                  "3": "{{32.locationsText}}",
+                  "4": "Workday",
+                  "5": "https://competitorc.wd5.myworkdayjobs.com/CompetitorC_External{{32.externalPath}}",
+                  "6": "New"
+                },
+                "sheetId": "Competitor roles",
+                "spreadsheetId": "<SPREADSHEET_ID>",
+                "includesHeaders": true,
+                "insertDataOption": "INSERT_ROWS",
+                "useColumnHeaders": false,
+                "valueInputOption": "USER_ENTERED",
+                "insertUnformatted": false
+              },
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": 0
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1500,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 36,
+              "mapper": {
+                "key": "competitorc|{{lower(32.title)}}|{{lower(32.locationsText)}}",
+                "overwrite": true
+              },
+              "module": "datastore:AddRecord",
+              "version": 1,
+              "parameters": {
+                "datastore": 0
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1800,
+                  "y": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "name": "Competitor hiring monitor — Workday CXS and custom career APIs → Google Sheet",
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "dlq": false,
+      "dataloss": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": false,
+      "confidential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    }
+  },
+  "scheduling": {
+    "time": "06:30",
+    "type": "daily"
+  },
+  "interface": {
+    "input": [],
+    "output": []
+  }
+}

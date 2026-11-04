@@ -1,0 +1,111 @@
+{
+  "flow": [
+    {
+      "id": 2,
+      "mapper": {
+        "url": "/spreadsheets/<SPREADSHEET_ID>/values:batchClear",
+        "body": "{\"ranges\":[\"'Decision log'!A1:Q200\"]}",
+        "method": "POST",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "module": "google-sheets:makeAPICall",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": 0
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "mapper": {
+        "url": "/spreadsheets/<SPREADSHEET_ID>/values:batchUpdate",
+        "body": "{{var.input.sheet_body}}",
+        "method": "POST",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "module": "google-sheets:makeAPICall",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": 0
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "mapper": {
+        "text": "{{var.input.tg_text}}",
+        "chatId": "{{var.input.chat_id}}",
+        "parseMode": "HTML",
+        "disableWebPagePreview": true
+      },
+      "module": "telegram:SendReplyMessage",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": 0
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "name": "Decision log — rewrite the decision tab of a backlog sheet + Telegram summary",
+  "metadata": {
+    "instant": false,
+    "version": 1
+  },
+  "scheduling": {
+    "type": "on-demand"
+  },
+  "interface": {
+    "input": [
+      {
+        "name": "setup_body",
+        "type": "text",
+        "label": "Setup body (spreadsheets batchUpdate, first run only)",
+        "required": false
+      },
+      {
+        "name": "sheet_body",
+        "type": "text",
+        "label": "values:batchUpdate body",
+        "required": true
+      },
+      {
+        "name": "tg_text",
+        "type": "text",
+        "label": "Telegram text (HTML)",
+        "required": true
+      },
+      {
+        "name": "chat_id",
+        "type": "text",
+        "label": "Telegram chat id",
+        "required": true
+      }
+    ],
+    "output": []
+  }
+}

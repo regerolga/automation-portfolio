@@ -1,0 +1,208 @@
+{
+  "flow": [
+    {
+      "id": 2,
+      "mapper": {
+        "array": "{{split(\"CompetitorA|https://boards-api.greenhouse.io/v1/boards/slug-a/jobs;CompetitorB|https://api.ashbyhq.com/posting-api/job-board/slug-b;CompetitorC|https://api.lever.co/v0/postings/slug-c?mode=json\"; \";\")}}"
+      },
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "gzip": true,
+        "timeout": "",
+        "useMtls": false,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "serializeUrl": false,
+        "shareCookies": false,
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "followAllRedirects": true,
+        "rejectUnauthorized": true,
+        "url": "{{get(split(2.value; \"|\"); 2)}}",
+        "data": "",
+        "method": "get",
+        "headers": []
+      },
+      "module": "http:ActionSendData",
+      "onerror": [
+        {
+          "id": 9,
+          "module": "builtin:Ignore",
+          "version": 1
+        }
+      ],
+      "version": 3,
+      "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "mapper": {
+        "array": "{{ifempty(3.data.jobs; 3.data)}}"
+      },
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 10,
+      "mapper": {
+        "key": "{{lower(get(split(2.value; \"|\"); 1))}}|{{lower(ifempty(4.title; 4.text))}}|{{lower(ifempty(4.categories.location; ifempty(4.location.name; ifempty(4.location; ifempty(4.city; 4.country)))))}}"
+      },
+      "module": "datastore:ExistRecord",
+      "version": 1,
+      "parameters": {
+        "datastore": 0
+      },
+      "filter": {
+        "name": "Marketing role, not an internship, in Germany / remote EU",
+        "conditions": [
+          [
+            {
+              "a": "{{replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(lower(replace(ifempty(4.title; 4.text); \"/-/g\"; \" \")); \"/demand generation/g\"; \"TITLEOK\"); \"/demand gen/g\"; \"TITLEOK\"); \"/growth marketing/g\"; \"TITLEOK\"); \"/growth manager/g\"; \"TITLEOK\"); \"/growth lead/g\"; \"TITLEOK\"); \"/performance marketing/g\"; \"TITLEOK\"); \"/digital marketing/g\"; \"TITLEOK\"); \"/online marketing/g\"; \"TITLEOK\"); \"/paid media/g\"; \"TITLEOK\"); \"/paid search/g\"; \"TITLEOK\"); \"/paid social/g\"; \"TITLEOK\"); \"/paid acquisition/g\"; \"TITLEOK\"); \"/campaign manager/g\"; \"TITLEOK\"); \"/marketing manager/g\"; \"TITLEOK\"); \"/marketing lead/g\"; \"TITLEOK\"); \"/head of growth/g\"; \"TITLEOK\"); \"/head of marketing/g\"; \"TITLEOK\"); \"/head of demand/g\"; \"TITLEOK\"); \"/head of acquisition/g\"; \"TITLEOK\"); \"/marketing director/g\"; \"TITLEOK\"); \"/director of marketing/g\"; \"TITLEOK\")}}",
+              "b": "TITLEOK",
+              "o": "text:contain"
+            },
+            {
+              "a": "{{replace(replace(replace(replace(replace(replace(replace(lower(replace(ifempty(4.title; 4.text); \"/-/g\"; \" \")); \"/internship/g\"; \"ZZBAD\"); \"/intern,/g\"; \"ZZBAD\"); \"/working student/g\"; \"ZZBAD\"); \"/werkstudent/g\"; \"ZZBAD\"); \"/praktik/g\"; \"ZZBAD\"); \"/apprentice/g\"; \"ZZBAD\"); \"/trainee/g\"; \"ZZBAD\")}}",
+              "b": "ZZBAD",
+              "o": "text:notcontain"
+            },
+            {
+              "a": "{{replace(replace(replace(replace(replace(replace(replace(replace(lower(ifempty(4.categories.location; ifempty(4.location.name; ifempty(4.location; ifempty(4.city; 4.country))))); \"/remote/g\"; \"GEOOK\"); \"/europe/g\"; \"GEOOK\"); \"/emea/g\"; \"GEOOK\"); \"/germany/g\"; \"GEOOK\"); \"/deutschland/g\"; \"GEOOK\"); \"/berlin/g\"; \"GEOOK\"); \"/munich/g\"; \"GEOOK\"); \"/hamburg/g\"; \"GEOOK\")}}",
+              "b": "GEOOK",
+              "o": "text:contain"
+            },
+            {
+              "a": "{{replace(replace(replace(replace(replace(replace(replace(replace(lower(ifempty(4.categories.location; ifempty(4.location.name; ifempty(4.location; ifempty(4.city; 4.country))))); \"/united states/g\"; \"ZZGEO\"); \"/us -/g\"; \"ZZGEO\"); \"/india/g\"; \"ZZGEO\"); \"/singapore/g\"; \"ZZGEO\"); \"/australia/g\"; \"ZZGEO\"); \"/canada/g\"; \"ZZGEO\"); \"/brazil/g\"; \"ZZGEO\"); \"/japan/g\"; \"ZZGEO\")}}",
+              "b": "ZZGEO",
+              "o": "text:notcontain"
+            }
+          ]
+        ]
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 12,
+      "filter": {
+        "name": "New posting only",
+        "conditions": [
+          [
+            {
+              "a": "{{10.exist}}",
+              "b": "true",
+              "o": "text:notequal"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "values": {
+          "0": "{{formatDate(now; \"YYYY-MM-DD\")}}",
+          "1": "{{get(split(2.value; \"|\"); 1)}}",
+          "2": "{{ifempty(4.title; 4.text)}}",
+          "3": "{{ifempty(4.categories.location; ifempty(4.location.name; ifempty(4.location; ifempty(4.city; 4.country))))}}",
+          "4": "ATS",
+          "5": "{{ifempty(4.jobUrl; ifempty(4.absolute_url; ifempty(4.hostedUrl; 4.shortlink)))}}",
+          "6": "New"
+        },
+        "sheetId": "Competitor roles",
+        "spreadsheetId": "<SPREADSHEET_ID>",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "useColumnHeaders": false,
+        "valueInputOption": "USER_ENTERED",
+        "insertUnformatted": false
+      },
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": 0
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 11,
+      "mapper": {
+        "key": "{{lower(get(split(2.value; \"|\"); 1))}}|{{lower(ifempty(4.title; 4.text))}}|{{lower(ifempty(4.categories.location; ifempty(4.location.name; ifempty(4.location; ifempty(4.city; 4.country)))))}}",
+        "overwrite": true
+      },
+      "module": "datastore:AddRecord",
+      "version": 1,
+      "parameters": {
+        "datastore": 0
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "name": "Competitor hiring monitor — Greenhouse / Ashby / Lever job boards → Google Sheet",
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "dlq": false,
+      "dataloss": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": false,
+      "confidential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    }
+  },
+  "scheduling": {
+    "time": "06:00",
+    "type": "daily"
+  },
+  "interface": {
+    "input": [],
+    "output": []
+  }
+}

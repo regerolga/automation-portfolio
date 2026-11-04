@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1182 225" width="1182" height="225" role="img" aria-label="Skills that maintain themselves"><title>Skills that maintain themselves</title><style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+.t{font:600 15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#1f2328}
+.l{font:13px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#1f2328}
+.s{font:11.5px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#59636e}
+.e{stroke:#8c959f;stroke-width:1.4;fill:none}
+.ah{fill:#8c959f}
+.src{fill:#ddf4ff;stroke:#54aeff}.step{fill:#f6f8fa;stroke:#afb8c1}
+.ai{fill:#fbefff;stroke:#c297ff}.out{fill:#dafbe1;stroke:#4ac26b}
+.human{fill:#fff8c5;stroke:#d4a72c}.note{fill:#ffffff;stroke:#afb8c1;stroke-dasharray:4 3}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117;stroke:#30363d}.t,.l{fill:#e6edf3}.s{fill:#9198a1}
+.e{stroke:#656c76}.ah{fill:#656c76}
+.src{fill:#0c2d6b;stroke:#1f6feb}.step{fill:#161b22;stroke:#3d444d}
+.ai{fill:#3c1e70;stroke:#8957e5}.out{fill:#033a16;stroke:#238636}
+.human{fill:#4b3800;stroke:#9e6a03}.note{fill:#0d1117;stroke:#3d444d}}
+</style><rect class="bg" x="0.5" y="0.5" width="1181" height="224" rx="10"/><text class="t" x="24" y="36">Skills that maintain themselves</text><path class="e" d="M214,101.5 C234.0,101.5 234.0,101.5 254,101.5"/><path class="ah" d="M254,97.0 L260,101.5 L254,106.0 Z"/><path class="e" d="M450,101.5 C470.0,101.5 470.0,101.5 490,101.5"/><path class="ah" d="M490,97.0 L496,101.5 L490,106.0 Z"/><path class="e" d="M686,101.5 C706.0,101.5 706.0,101.5 726,101.5"/><path class="ah" d="M726,97.0 L732,101.5 L726,106.0 Z"/><path class="e" d="M922,101.5 C942.0,101.5 942.0,101.5 962,101.5"/><path class="ah" d="M962,97.0 L968,101.5 L962,106.0 Z"/><path class="e" d="M1063.0,122.0 V153.0 H119.0 V128.0"/><path class="ah" d="M114.5,135.0 L119.0,128.0 L123.5,135.0 Z"/><rect class="human" x="24" y="81.0" width="190" height="41" rx="8"/><text class="l" x="36" y="105.5">Working session</text><rect class="step" x="260" y="64.0" width="190" height="75" rx="8"/><text class="l" x="272" y="88.5">Something new surfaces</text><text class="s" x="272" y="105.5">rule · tool limit</text><text class="s" x="272" y="122.5">workaround · error</text><rect class="step" x="496" y="72.5" width="190" height="58" rx="8"/><text class="l" x="508" y="97.0">Durable rule</text><text class="s" x="508" y="114.0">or one-off fact?</text><rect class="ai" x="732" y="64.0" width="190" height="75" rx="8"/><text class="l" x="744" y="88.5">Edit the owning skill</text><text class="s" x="744" y="105.5">in the same session</text><text class="s" x="744" y="122.5">action + reason + case</text><rect class="out" x="968" y="81.0" width="190" height="41" rx="8"/><text class="l" x="980" y="105.5">Updated skill package</text><rect class="step" x="24" y="176" width="12" height="12" rx="3"/><text class="s" x="41" y="186">automation step</text><rect class="ai" x="150.0" y="176" width="12" height="12" rx="3"/><text class="s" x="167.0" y="186">LLM step</text><rect class="out" x="231.2" y="176" width="12" height="12" rx="3"/><text class="s" x="248.2" y="186">output</text><rect class="human" x="299.6" y="176" width="12" height="12" rx="3"/><text class="s" x="316.6" y="186">human decision</text><text class="s" x="24" y="213">One owner per rule: it goes into the skill that does that job, not the nearest similar one.</text></svg>

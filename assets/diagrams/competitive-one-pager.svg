@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 946 277" width="946" height="277" role="img" aria-label="Competitive one-pager in hours"><title>Competitive one-pager in hours</title><style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+.t{font:600 15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#1f2328}
+.l{font:13px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#1f2328}
+.s{font:11.5px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#59636e}
+.e{stroke:#8c959f;stroke-width:1.4;fill:none}
+.ah{fill:#8c959f}
+.src{fill:#ddf4ff;stroke:#54aeff}.step{fill:#f6f8fa;stroke:#afb8c1}
+.ai{fill:#fbefff;stroke:#c297ff}.out{fill:#dafbe1;stroke:#4ac26b}
+.human{fill:#fff8c5;stroke:#d4a72c}.note{fill:#ffffff;stroke:#afb8c1;stroke-dasharray:4 3}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117;stroke:#30363d}.t,.l{fill:#e6edf3}.s{fill:#9198a1}
+.e{stroke:#656c76}.ah{fill:#656c76}
+.src{fill:#0c2d6b;stroke:#1f6feb}.step{fill:#161b22;stroke:#3d444d}
+.ai{fill:#3c1e70;stroke:#8957e5}.out{fill:#033a16;stroke:#238636}
+.human{fill:#4b3800;stroke:#9e6a03}.note{fill:#0d1117;stroke:#3d444d}}
+</style><rect class="bg" x="0.5" y="0.5" width="945" height="276" rx="10"/><text class="t" x="24" y="36">Competitive one-pager in hours</text><path class="e" d="M214,138.5 C234.0,138.5 234.0,101.5 254,101.5"/><path class="ah" d="M254,97.0 L260,101.5 L254,106.0 Z"/><path class="e" d="M214,138.5 C234.0,138.5 234.0,184.0 254,184.0"/><path class="ah" d="M254,179.5 L260,184.0 L254,188.5 Z"/><path class="e" d="M450,101.5 C470.0,101.5 470.0,138.5 490,138.5"/><path class="ah" d="M490,134.0 L496,138.5 L490,143.0 Z"/><path class="e" d="M450,184.0 C470.0,184.0 470.0,138.5 490,138.5"/><path class="ah" d="M490,134.0 L496,138.5 L490,143.0 Z"/><path class="e" d="M686,138.5 C706.0,138.5 706.0,138.5 726,138.5"/><path class="ah" d="M726,134.0 L732,138.5 L726,143.0 Z"/><rect class="human" x="24" y="109.5" width="190" height="58" rx="8"/><text class="l" x="36" y="134.0">Target domain</text><text class="s" x="36" y="151.0">+ 3–5 competitors</text><rect class="src" x="260" y="64.0" width="190" height="75" rx="8"/><text class="l" x="272" y="88.5">Ahrefs MCP</text><text class="s" x="272" y="105.5">traffic mix · keywords</text><text class="s" x="272" y="122.5">paid pages</text><rect class="src" x="260" y="155.0" width="190" height="58" rx="8"/><text class="l" x="272" y="179.5">Brand Radar</text><text class="s" x="272" y="196.5">AI-answer visibility</text><rect class="ai" x="496" y="101.0" width="190" height="75" rx="8"/><text class="l" x="508" y="125.5">Claude</text><text class="s" x="508" y="142.5">channel read · SWOT</text><text class="s" x="508" y="159.5">test hypotheses</text><rect class="out" x="732" y="101.0" width="190" height="75" rx="8"/><text class="l" x="744" y="125.5">One-page HTML</text><text class="s" x="744" y="142.5">charts and tables,</text><text class="s" x="744" y="159.5">little prose</text><rect class="src" x="24" y="228" width="12" height="12" rx="3"/><text class="s" x="41" y="238">data source</text><rect class="ai" x="124.4" y="228" width="12" height="12" rx="3"/><text class="s" x="141.4" y="238">LLM step</text><rect class="out" x="205.60000000000002" y="228" width="12" height="12" rx="3"/><text class="s" x="222.60000000000002" y="238">output</text><rect class="human" x="274.0" y="228" width="12" height="12" rx="3"/><text class="s" x="291.0" y="238">human decision</text><text class="s" x="24" y="265">Built to be talked over: charts for the reader, the narrative stays with the presenter.</text></svg>

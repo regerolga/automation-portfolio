@@ -1,5 +1,7 @@
 # AI-answer visibility (AEO)
 
+![Flow](../assets/diagrams/ai-answer-visibility.svg)
+
 A workflow for measuring and improving how a brand appears in ChatGPT, Perplexity, Gemini and AI Overviews answers:
 
 - **Set up and verify** Ahrefs Brand Radar.

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1182 185" width="1182" height="185" role="img" aria-label="Make.com scheduling and cost patterns"><title>Make.com scheduling and cost patterns</title><style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+.t{font:600 15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#1f2328}
+.l{font:13px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#1f2328}
+.s{font:11.5px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#59636e}
+.e{stroke:#8c959f;stroke-width:1.4;fill:none}
+.ah{fill:#8c959f}
+.src{fill:#ddf4ff;stroke:#54aeff}.step{fill:#f6f8fa;stroke:#afb8c1}
+.ai{fill:#fbefff;stroke:#c297ff}.out{fill:#dafbe1;stroke:#4ac26b}
+.human{fill:#fff8c5;stroke:#d4a72c}.note{fill:#ffffff;stroke:#afb8c1;stroke-dasharray:4 3}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117;stroke:#30363d}.t,.l{fill:#e6edf3}.s{fill:#9198a1}
+.e{stroke:#656c76}.ah{fill:#656c76}
+.src{fill:#0c2d6b;stroke:#1f6feb}.step{fill:#161b22;stroke:#3d444d}
+.ai{fill:#3c1e70;stroke:#8957e5}.out{fill:#033a16;stroke:#238636}
+.human{fill:#4b3800;stroke:#9e6a03}.note{fill:#0d1117;stroke:#3d444d}}
+</style><rect class="bg" x="0.5" y="0.5" width="1181" height="184" rx="10"/><text class="t" x="24" y="36">Make.com scheduling and cost patterns</text><path class="e" d="M214,101.5 C234.0,101.5 234.0,101.5 254,101.5"/><path class="ah" d="M254,97.0 L260,101.5 L254,106.0 Z"/><path class="e" d="M450,101.5 C470.0,101.5 470.0,101.5 490,101.5"/><path class="ah" d="M490,97.0 L496,101.5 L490,106.0 Z"/><path class="e" d="M686,101.5 C706.0,101.5 706.0,101.5 726,101.5"/><path class="ah" d="M726,97.0 L732,101.5 L726,106.0 Z"/><path class="e" d="M922,101.5 C942.0,101.5 942.0,101.5 962,101.5"/><path class="ah" d="M962,97.0 L968,101.5 L962,106.0 Z"/><rect class="step" x="24" y="64.0" width="190" height="75" rx="8"/><text class="l" x="36" y="88.5">Fixed-time windows</text><text class="s" x="36" y="105.5">interval + 1-minute restrict</text><text class="s" x="36" y="122.5">windows per day</text><rect class="step" x="260" y="64.0" width="190" height="75" rx="8"/><text class="l" x="272" y="88.5">Cost model first</text><text class="s" x="272" y="105.5">ops = fixed + per item</text><text class="s" x="272" y="122.5">sets the schedule</text><rect class="step" x="496" y="64.0" width="190" height="75" rx="8"/><text class="l" x="508" y="88.5">Mixed cadences</text><text class="s" x="508" y="105.5">one router route runs</text><text class="s" x="508" y="122.5">only on Mondays</text><rect class="step" x="732" y="64.0" width="190" height="75" rx="8"/><text class="l" x="744" y="88.5">Targeted sheet writes</text><text class="s" x="744" y="105.5">batchUpdate by key</text><text class="s" x="744" y="122.5">no clear-and-rewrite</text><rect class="step" x="968" y="64.0" width="190" height="75" rx="8"/><text class="l" x="980" y="88.5">Error routes</text><text class="s" x="980" y="105.5">onerror → Ignore</text><text class="s" x="980" y="122.5">for 404 on polled APIs</text><rect class="step" x="24" y="154" width="12" height="12" rx="3"/><text class="s" x="41" y="164">automation step</text></svg>

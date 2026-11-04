@@ -1,0 +1,144 @@
+{
+  "flow": [
+    {
+      "id": 1,
+      "mapper": {
+        "array": "{{split(\"SER|en|http://feeds.seroundtable.com/SearchEngineRoundtable1;PPC Land|en|https://ppc.land/rss/;Search Engine Land|en|https://searchengineland.com/feed;Jon Loomer|en|https://www.jonloomer.com/feed/;PPC News Feed|en|https://ppcnewsfeed.com/feed/;Google Ads & Commerce Blog|en|https://blog.google/products/ads-commerce/rss/;Social Media Today|en|https://www.socialmediatoday.com/feeds/news/;Meta Newsroom|en|https://about.fb.com/feed/;OpenAI News|en|https://openai.com/news/rss.xml;OnlineMarketing.de|de|https://onlinemarketing.de/feed;t3n|de|https://t3n.de/rss.xml;Cossa|ru|https://www.cossa.ru/rss/\"; \";\")}}"
+      },
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "mapper": {
+        "url": "{{last(split(1.value; \"|\"))}}",
+        "gzip": true,
+        "maxResults": 60,
+        "filterDateFrom": "{{addHours(now; -26)}}"
+      },
+      "module": "rss:ActionReadArticles",
+      "onerror": [
+        {
+          "id": 4,
+          "mapper": null,
+          "module": "builtin:Ignore",
+          "version": 1,
+          "parameters": {}
+        }
+      ],
+      "version": 4,
+      "parameters": {},
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "filter": {
+        "name": "Specialist source OR Meta / Google / ChatGPT Ads keyword in title or description",
+        "conditions": [
+          [
+            {
+              "a": "{{first(split(1.value; \"|\"))}}",
+              "b": "Jon Loomer",
+              "o": "text:equal"
+            }
+          ],
+          [
+            {
+              "a": "{{first(split(1.value; \"|\"))}}",
+              "b": "PPC News Feed",
+              "o": "text:equal"
+            }
+          ],
+          [
+            {
+              "a": "{{first(split(1.value; \"|\"))}}",
+              "b": "Google Ads & Commerce Blog",
+              "o": "text:equal"
+            }
+          ],
+          [
+            {
+              "a": "{{replace(lower(2.title); \"/google|meta|facebook|instagram|chatgpt|openai/g\"; \"ZZHIT\")}}",
+              "b": "ZZHIT",
+              "o": "text:contain"
+            },
+            {
+              "a": "{{get(split(1.value; \"|\"); 2)}}",
+              "b": "ru",
+              "o": "text:equal"
+            }
+          ],
+          [
+            {
+              "a": "{{replace(lower(2.title); \"/google ad|google-ad|meta ad|meta-ad|facebook ad|instagram ad|chatgpt ad|chatgpt-ad|openai ad|ads in chatgpt|chatgpt advertis|werbung in chatgpt|chatgpt-werbung|adwords|performance max|pmax|ai max|demand gen|smart bidding|merchant center|google shopping|youtube ads|ai mode|advantage+|ads manager|conversions api|meta pixel|andromeda|threads ads|whatsapp ads|meta-werbung|google-werbung/g\"; \"ZZHIT\")}}",
+              "b": "ZZHIT",
+              "o": "text:contain"
+            }
+          ],
+          [
+            {
+              "a": "{{replace(lower(stripHTML(2.description)); \"/google ads|google-ads|meta ads|meta-ads|facebook ads|instagram ads|chatgpt ads|ads in chatgpt|openai ads|werbung in chatgpt|chatgpt-werbung|adwords|performance max|pmax|ai max|demand gen|smart bidding|merchant center|advantage+|conversions api|meta pixel/g\"; \"ZZHIT\")}}",
+              "b": "ZZHIT",
+              "o": "text:contain"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "mode": "fromAll",
+        "values": {
+          "0": "{{formatDate(now; \"YYYY-MM-DD\")}}",
+          "1": "{{formatDate(2.dateCreated; \"YYYY-MM-DD HH:mm\")}}",
+          "2": "{{first(split(1.value; \"|\"))}}",
+          "3": "{{get(split(1.value; \"|\"); 2)}}",
+          "4": "{{2.title}}",
+          "5": "{{2.url}}",
+          "6": "{{substring(stripHTML(2.description); 0; 400)}}"
+        },
+        "sheetId": "Raw",
+        "spreadsheetId": "<SPREADSHEET_ID>",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "useColumnHeaders": false,
+        "valueInputOption": "RAW",
+        "insertUnformatted": false
+      },
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": 0
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "name": "Ads Radar — RSS (Meta / Google / ChatGPT Ads) → Google Sheet, daily",
+  "metadata": {
+    "instant": false,
+    "version": 1
+  },
+  "scheduling": {
+    "time": "05:47",
+    "type": "daily"
+  },
+  "interface": {
+    "input": [],
+    "output": []
+  }
+}

@@ -1,20 +1,40 @@
 # Marketing Automation — Olga Reger
 
-For the last two years I ran performance marketing as a one-person team. The only way to keep up was to hand the routine checks to automation: is spend on pace, what changed in the accounts, why the dashboard looks off this morning.
+For the past four years I ran performance marketing as a one-person team: paid search, paid social, tracking, reporting and SEO. The only way to keep up was to hand the routine checks to automation: is spend on pace, what changed in the accounts, why the dashboard looks off this morning, what the competition is doing.
 
-This repo collects the patterns that held up in real use across paid media, analytics, reporting and SEO. They run on Make.com, the Claude API, Google Apps Script and Windsor.ai.
+This repo collects the patterns that held up in real use. They run on Make.com, the Claude API, Google Apps Script and Windsor.ai. It is written for other marketers: every case starts with a diagram and a plain description, and the files underneath are templates you can import and adapt.
 
-Everything was built for an employer or clients, so I describe how each piece works instead of sharing exports or account data. The one exception is the dashboard template: written from scratch, it runs on sample data and comes with tests.
+Everything was built for an employer or clients, so company names, account data and business numbers are left out. Blueprints and skills are sanitized copies: keys, account IDs, sheet IDs and client names are replaced with placeholders, so they import and read as working templates. The dashboard template is the exception: written from scratch, it runs on sample data and comes with tests.
 
-Each folder has a short write-up per automation, the Make.com blueprints behind it (`make/`) and the Claude skills I use to run it (`skills/`). Blueprints and skills are sanitized copies: keys, account IDs, sheet IDs, client names and business numbers are replaced with placeholders, so they import and read as working templates.
+## Cases
 
-| Folder | Patterns |
-|---|---|
-| [`paid-media/`](paid-media/) | Cross-channel spend pacing · Campaign change log |
-| [`analytics-tracking/`](analytics-tracking/) | LLM-assisted GTM tagging |
-| [`reporting-dashboards/`](reporting-dashboards/) | Regional paid-media dashboard (**with a working Apps Script template**) · Weekly dashboard with watchdog |
-| [`crm-abm/`](crm-abm/) | LinkedIn ABM → CRM |
-| [`seo-aeo/`](seo-aeo/) | Technical SEO audit package · AI-answer visibility tracking |
-| [`ops-patterns/`](ops-patterns/) | Operating discipline |
+| Area | Case | What it shows |
+|---|---|---|
+| **Paid media** | [Cross-channel spend pacing](paid-media/spend-pacing.md) | Daily month-to-date spend across four platforms, one sheet and one email |
+| | [Campaign change log](paid-media/campaign-change-log.md) | Every budget, bid and tracking change logged, then shown next to KPI shifts |
+| | [Testing ChatGPT Ads](paid-media/chatgpt-ads-test.md) | An early test of a new channel: setup, pixel traps, how to read the result |
+| | [Test-and-learn framework](paid-media/experiment-framework.md) | Gates, kill criteria and a decision log for B2B paid |
+| | [Ad account audit](paid-media/ad-account-audit.md) | A repeatable audit with findings ranked by severity |
+| **Analytics & tracking** | [LLM-assisted GTM tagging](analytics-tracking/llm-gtm-tagging.md) | A plain-English request becomes GTM variables, triggers and tags |
+| **Reporting** | [Regional dashboard (Apps Script)](reporting-dashboards/regional-dashboard.md) | **Working template with tests:** spend by region joined to the CRM funnel |
+| | [Weekly dashboard with a watchdog](reporting-dashboards/weekly-dashboard-watchdog.md) | Staggered ingests and an alert before a broken dashboard reaches the client |
+| | [Weekly dashboard from exports](reporting-dashboards/weekly-paid-dashboard-from-exports.md) | When there is no API: exports, goal hygiene, hypothesis backlog, decision log |
+| **CRM & ABM** | [LinkedIn ABM → CRM](crm-abm/linkedin-abm.md) | Engaged companies → decision makers → CRM → Conversation Ad |
+| **SEO & AEO** | [Technical SEO audit package](seo-aeo/technical-seo-audit.md) | A crawl triaged into a workbook and one ticket developers can act on |
+| | [AI-answer visibility](seo-aeo/ai-answer-visibility.md) | Share of voice in ChatGPT, Perplexity and AI Overviews, turned into outreach |
+| **Market intelligence** | [Ads Radar](market-intel/ads-radar.md) | Daily platform news collection, weekly LLM digest of what changed |
+| | [Competitor hiring monitor](market-intel/competitor-hiring-monitor.md) | Competitors' new marketing roles from public job boards |
+| | [Demand index for marketing roles](market-intel/role-demand-index.md) | A weekly count of open roles from a public job API |
+| | [Competitive one-pager](market-intel/competitive-one-pager.md) | A domain and its competitors on one page of charts, in hours |
+| **How I work** | [Operating discipline](ops-patterns/operating-discipline.md) | Registry, cost model, targeted writes, secret scan, self-maintaining skills |
 
-**Stack:** Make.com · Claude API · Google Apps Script · Windsor.ai · Google Ads / Meta / LinkedIn / X Ads · GTM / GA4 · HubSpot · Ahrefs · Google Sheets · Python
+## How to use the files
+
+- **Make.com blueprints** (`make/*.blueprint.json`): in Make, *Create a new scenario → ⋯ → Import Blueprint*. Reconnect your own connections and replace every `YOUR_…` placeholder before the first run.
+- **Claude skills** (`skills/*/SKILL.md`): add the folder as a skill in Claude, or paste the file into a project's instructions. Each one says when it should be used.
+- **Diagrams** (`assets/diagrams/`) are generated by [`tools/diagrams.py`](tools/diagrams.py). Edit the spec there and rerun to change them.
+- **[`tools/scan_secrets.py`](tools/scan_secrets.py)** is the pre-commit check I run on everything before it leaves a private workspace. Use it on your own exports too.
+
+**Stack:** Make.com · Claude API · Google Apps Script · Windsor.ai · Google Ads / Meta / LinkedIn / X / ChatGPT Ads · GTM / GA4 · HubSpot · Ahrefs · Google Sheets · Python
+
+Licensed under [MIT](LICENSE).

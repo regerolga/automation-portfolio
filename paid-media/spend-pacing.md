@@ -1,5 +1,7 @@
 # Cross-channel spend pacing
 
+![Flow](../assets/diagrams/spend-pacing.svg)
+
 A daily month-to-date pacing sheet across Google Ads, Meta, LinkedIn and X.
 
 - **v1** used native Make.com connectors per platform.

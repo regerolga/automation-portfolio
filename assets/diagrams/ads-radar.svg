@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1182 220" width="1182" height="220" role="img" aria-label="Ads Radar: platform updates digest"><title>Ads Radar: platform updates digest</title><style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+.t{font:600 15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#1f2328}
+.l{font:13px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#1f2328}
+.s{font:11.5px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#59636e}
+.e{stroke:#8c959f;stroke-width:1.4;fill:none}
+.ah{fill:#8c959f}
+.src{fill:#ddf4ff;stroke:#54aeff}.step{fill:#f6f8fa;stroke:#afb8c1}
+.ai{fill:#fbefff;stroke:#c297ff}.out{fill:#dafbe1;stroke:#4ac26b}
+.human{fill:#fff8c5;stroke:#d4a72c}.note{fill:#ffffff;stroke:#afb8c1;stroke-dasharray:4 3}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117;stroke:#30363d}.t,.l{fill:#e6edf3}.s{fill:#9198a1}
+.e{stroke:#656c76}.ah{fill:#656c76}
+.src{fill:#0c2d6b;stroke:#1f6feb}.step{fill:#161b22;stroke:#3d444d}
+.ai{fill:#3c1e70;stroke:#8957e5}.out{fill:#033a16;stroke:#238636}
+.human{fill:#4b3800;stroke:#9e6a03}.note{fill:#0d1117;stroke:#3d444d}}
+</style><rect class="bg" x="0.5" y="0.5" width="1181" height="219" rx="10"/><text class="t" x="24" y="36">Ads Radar: platform updates digest</text><path class="e" d="M214,110.0 C234.0,110.0 234.0,110.0 254,110.0"/><path class="ah" d="M254,105.5 L260,110.0 L254,114.5 Z"/><path class="e" d="M450,110.0 C470.0,110.0 470.0,110.0 490,110.0"/><path class="ah" d="M490,105.5 L496,110.0 L490,114.5 Z"/><path class="e" d="M686,110.0 C706.0,110.0 706.0,110.0 726,110.0"/><path class="ah" d="M726,105.5 L732,110.0 L726,114.5 Z"/><path class="e" d="M922,110.0 C942.0,110.0 942.0,110.0 962,110.0"/><path class="ah" d="M962,105.5 L968,110.0 L962,114.5 Z"/><rect class="src" x="24" y="72.5" width="190" height="75" rx="8"/><text class="l" x="36" y="97.0">12 RSS feeds</text><text class="s" x="36" y="114.0">trade media + platform blogs</text><text class="s" x="36" y="131.0">EN · DE · RU</text><rect class="step" x="260" y="64.0" width="190" height="92" rx="8"/><text class="l" x="272" y="88.5">Make, daily 05:47</text><text class="s" x="272" y="105.5">last 26 hours</text><text class="s" x="272" y="122.5">keyword filter: Meta,</text><text class="s" x="272" y="139.5">Google, ChatGPT Ads</text><rect class="step" x="496" y="81.0" width="190" height="58" rx="8"/><text class="l" x="508" y="105.5">Raw sheet</text><text class="s" x="508" y="122.5">one row per article</text><rect class="ai" x="732" y="64.0" width="190" height="92" rx="8"/><text class="l" x="744" y="88.5">Weekly LLM task</text><text class="s" x="744" y="105.5">dedupe · group:</text><text class="s" x="744" y="122.5">updates, tests, outages</text><text class="s" x="744" y="139.5">rank by impact</text><rect class="out" x="968" y="81.0" width="190" height="58" rx="8"/><text class="l" x="980" y="105.5">Weekly digest email</text><text class="s" x="980" y="122.5">what changed, what to test</text><rect class="src" x="24" y="171" width="12" height="12" rx="3"/><text class="s" x="41" y="181">data source</text><rect class="step" x="124.4" y="171" width="12" height="12" rx="3"/><text class="s" x="141.4" y="181">automation step</text><rect class="ai" x="250.4" y="171" width="12" height="12" rx="3"/><text class="s" x="267.4" y="181">LLM step</text><rect class="out" x="331.6" y="171" width="12" height="12" rx="3"/><text class="s" x="348.6" y="181">output</text><text class="s" x="24" y="208">Collection is cheap and daily; judgement runs once a week on the whole batch.</text></svg>

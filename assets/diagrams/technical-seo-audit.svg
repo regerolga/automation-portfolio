@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 317" width="710" height="317" role="img" aria-label="Technical SEO audit package"><title>Technical SEO audit package</title><style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+.t{font:600 15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#1f2328}
+.l{font:13px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#1f2328}
+.s{font:11.5px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#59636e}
+.e{stroke:#8c959f;stroke-width:1.4;fill:none}
+.ah{fill:#8c959f}
+.src{fill:#ddf4ff;stroke:#54aeff}.step{fill:#f6f8fa;stroke:#afb8c1}
+.ai{fill:#fbefff;stroke:#c297ff}.out{fill:#dafbe1;stroke:#4ac26b}
+.human{fill:#fff8c5;stroke:#d4a72c}.note{fill:#ffffff;stroke:#afb8c1;stroke-dasharray:4 3}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117;stroke:#30363d}.t,.l{fill:#e6edf3}.s{fill:#9198a1}
+.e{stroke:#656c76}.ah{fill:#656c76}
+.src{fill:#0c2d6b;stroke:#1f6feb}.step{fill:#161b22;stroke:#3d444d}
+.ai{fill:#3c1e70;stroke:#8957e5}.out{fill:#033a16;stroke:#238636}
+.human{fill:#4b3800;stroke:#9e6a03}.note{fill:#0d1117;stroke:#3d444d}}
+</style><rect class="bg" x="0.5" y="0.5" width="709" height="316" rx="10"/><text class="t" x="24" y="36">Technical SEO audit package</text><path class="e" d="M214,158.5 C234.0,158.5 234.0,84.5 254,84.5"/><path class="ah" d="M254,80.0 L260,84.5 L254,89.0 Z"/><path class="e" d="M355.0,105.0 V114.0"/><path class="ah" d="M350.5,114.0 L355.0,121.0 L359.5,114.0 Z"/><path class="e" d="M355.0,179.0 V188.0"/><path class="ah" d="M350.5,188.0 L355.0,195.0 L359.5,188.0 Z"/><path class="e" d="M450,224.0 C470.0,224.0 470.0,121.5 490,121.5"/><path class="ah" d="M490,117.0 L496,121.5 L490,126.0 Z"/><path class="e" d="M450,224.0 C470.0,224.0 470.0,195.5 490,195.5"/><path class="ah" d="M490,191.0 L496,195.5 L490,200.0 Z"/><rect class="src" x="24" y="129.5" width="190" height="58" rx="8"/><text class="l" x="36" y="154.0">Ahrefs Site Audit crawl</text><text class="s" x="36" y="171.0">issues + affected URLs</text><rect class="step" x="260" y="64.0" width="190" height="41" rx="8"/><text class="l" x="272" y="88.5">Drop empty issue types</text><rect class="step" x="260" y="121.0" width="190" height="58" rx="8"/><text class="l" x="272" y="145.5">Indexable variant only</text><text class="s" x="272" y="162.5">halves the real workload</text><rect class="step" x="260" y="195.0" width="190" height="58" rx="8"/><text class="l" x="272" y="219.5">Check hostnames</text><text class="s" x="272" y="236.5">before calling a blocker</text><rect class="out" x="496" y="92.5" width="190" height="58" rx="8"/><text class="l" x="508" y="117.0">Workbook</text><text class="s" x="508" y="134.0">one tab per issue</text><rect class="out" x="496" y="166.5" width="190" height="58" rx="8"/><text class="l" x="508" y="191.0">Umbrella ticket</text><text class="s" x="508" y="208.0">in the team&#x27;s tracker</text><rect class="src" x="24" y="268" width="12" height="12" rx="3"/><text class="s" x="41" y="278">data source</text><rect class="step" x="124.4" y="268" width="12" height="12" rx="3"/><text class="s" x="141.4" y="278">automation step</text><rect class="out" x="250.4" y="268" width="12" height="12" rx="3"/><text class="s" x="267.4" y="278">output</text><text class="s" x="24" y="305">Raw crawl counts overstate the work about 2x; the triage is where the value is.</text></svg>

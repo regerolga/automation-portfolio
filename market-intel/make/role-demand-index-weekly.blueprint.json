@@ -1,0 +1,121 @@
+{
+  "flow": [
+    {
+      "id": 1,
+      "mapper": {
+        "array": "{{split(\"Performance Marketing|Deutschland;Performance Marketing|Hamburg;Paid Social|Deutschland;Paid Social|Hamburg;SEA Manager|Deutschland;SEA Manager|Hamburg;Growth Marketing|Deutschland;Growth Marketing|Hamburg;Demand Generation|Deutschland;Demand Generation|Hamburg;Online Marketing|Deutschland;Online Marketing|Hamburg;Marketing|Deutschland;Marketing|Hamburg\"; \";\")}}"
+      },
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "mapper": {
+        "qs": [
+          {
+            "name": "was",
+            "value": "{{first(split(1.value; \"|\"))}}"
+          },
+          {
+            "name": "angebotsart",
+            "value": "1"
+          },
+          {
+            "name": "size",
+            "value": "1"
+          },
+          {
+            "name": "{{if(last(split(1.value; \"|\")) = \"Hamburg\"; \"wo\"; \"x\")}}",
+            "value": "Hamburg"
+          },
+          {
+            "name": "{{if(last(split(1.value; \"|\")) = \"Hamburg\"; \"umkreis\"; \"y\")}}",
+            "value": "25"
+          }
+        ],
+        "url": "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs",
+        "gzip": true,
+        "method": "get",
+        "headers": [
+          {
+            "name": "X-API-Key",
+            "value": "jobboerse-jobsuche"
+          }
+        ],
+        "timeout": 60,
+        "useMtls": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "followAllRedirects": false,
+        "rejectUnauthorized": true
+      },
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "mapper": {
+        "qs": [
+          {
+            "key": "valueInputOption",
+            "value": "RAW"
+          },
+          {
+            "key": "insertDataOption",
+            "value": "INSERT_ROWS"
+          }
+        ],
+        "url": "/spreadsheets/<SPREADSHEET_ID>/values/Demand%20index!A:D:append",
+        "body": "{\"values\":[[\"{{formatDate(now; \"YYYY-MM-DD\")}}\",\"{{first(split(1.value; \"|\"))}}\",\"{{last(split(1.value; \"|\"))}}\",{{ifempty(2.data.maxErgebnisse; \"null\")}}]]}",
+        "method": "POST"
+      },
+      "module": "google-sheets:makeAPICall",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": 0
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "name": "Marketing role demand index — BA Jobsuche API → Google Sheet, weekly",
+  "metadata": {
+    "instant": false,
+    "version": 1
+  },
+  "scheduling": {
+    "days": [
+      1
+    ],
+    "time": "06:41",
+    "type": "weekly"
+  },
+  "interface": {
+    "input": [],
+    "output": []
+  }
+}
