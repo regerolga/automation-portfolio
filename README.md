@@ -4,7 +4,7 @@ For the past four years I ran performance marketing as a one-person team: paid s
 
 This repo collects the patterns that held up in real use. They run on Make.com, the Claude API, Google Apps Script and Windsor.ai. It is written for other marketers: every case starts with a diagram and a plain description, and the files underneath are templates you can import and adapt.
 
-Everything was built for an employer or clients, so company names, account data and business numbers are left out. Blueprints and skills are sanitized copies: keys, account IDs, sheet IDs and client names are replaced with placeholders, so they import and read as working templates. The dashboard template is the exception: written from scratch, it runs on sample data and comes with tests.
+Everything was built for an employer or clients, so company names, account data and business numbers are left out. Blueprints and skills are sanitized copies: keys, account IDs, sheet IDs and client names are replaced with placeholders, so they import and read as working templates. The two Apps Script templates are the exception: written from scratch, they run on synthetic data and come with tests.
 
 ## Cases
 
@@ -15,11 +15,14 @@ Everything was built for an employer or clients, so company names, account data 
 | | [Testing ChatGPT Ads](paid-media/chatgpt-ads-test.md) | An early test of a new channel: setup, pixel traps, how to read the result |
 | | [Test-and-learn framework](paid-media/experiment-framework.md) | Gates, kill criteria and a decision log for B2B paid |
 | | [Ad account audit](paid-media/ad-account-audit.md) | A repeatable audit with findings ranked by severity |
+| | [Competitor conquesting playbook](paid-media/competitor-conquesting.md) | 14 tactics ranked by effect, cost and risk, where the line is, plus a [hack bank](paid-media/hack-bank.md) |
+| | [Market-relative watchdog (Apps Script)](paid-media/market-watchdog.md) | **Working template with tests:** each market × concept against its own market, daily, with a monthly concept pick |
 | **Analytics & tracking** | [LLM-assisted GTM tagging](analytics-tracking/llm-gtm-tagging.md) | A plain-English request becomes GTM variables, triggers and tags |
 | **Reporting** | [Regional dashboard (Apps Script)](reporting-dashboards/regional-dashboard.md) | **Working template with tests:** spend by region joined to the CRM funnel |
 | | [Weekly dashboard with a watchdog](reporting-dashboards/weekly-dashboard-watchdog.md) | Staggered ingests and an alert before a broken dashboard reaches the client |
 | | [Weekly dashboard from exports](reporting-dashboards/weekly-paid-dashboard-from-exports.md) | When there is no API: exports, goal hygiene, hypothesis backlog, decision log |
 | **CRM & ABM** | [LinkedIn ABM → CRM](crm-abm/linkedin-abm.md) | Engaged companies → decision makers → CRM → Conversation Ad |
+| | [Intent signals → BDR tasks](crm-abm/intent-signals-to-bdr.md) | Accounts showing buying signals become call tasks with a brief, measured against a holdout |
 | **SEO & AEO** | [Technical SEO audit package](seo-aeo/technical-seo-audit.md) | A crawl triaged into a workbook and one ticket developers can act on |
 | | [AI-answer visibility](seo-aeo/ai-answer-visibility.md) | Share of voice in ChatGPT, Perplexity and AI Overviews, turned into outreach |
 | **Market intelligence** | [Ads Radar](market-intel/ads-radar.md) | Daily platform news collection, weekly LLM digest of what changed |

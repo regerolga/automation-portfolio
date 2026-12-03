@@ -23,6 +23,8 @@ RULES = {
 }
 if os.environ.get("SCAN_BLOCKLIST"):
     RULES["blocklisted name"] = r"(?i)\b(" + os.environ["SCAN_BLOCKLIST"] + r")\b"
+# Public, non-personal values that may appear in docs and tests.
+ALLOW_VALUES = r"(@example\.com|search-console-data-export@system\.gserviceaccount\.com)"
 SKIP = {".git", "node_modules", "__pycache__"}
 ALLOW_FILES = {"scan_secrets.py"}
 
@@ -41,7 +43,7 @@ def main():
                 continue
             for n, line in enumerate(text.splitlines(), 1):
                 for label, rx in RULES.items():
-                    if re.search(rx, line):
+                    if re.search(rx, re.sub(ALLOW_VALUES, "", line)):
                         hits += 1
                         print(f"{f}:{n}: {label}: {line.strip()[:120]}")
     if hits:

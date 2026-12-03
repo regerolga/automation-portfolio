@@ -1,0 +1,476 @@
+{
+ "name": "Intent signals → BDR task with a brief (HubSpot + Claude), daily, with holdout",
+ "flow": [
+  {
+   "id": 1,
+   "module": "http:ActionSendData",
+   "version": 3,
+   "parameters": {
+    "handleErrors": false,
+    "useNewZLibDeCompress": true
+   },
+   "mapper": {
+    "ca": "",
+    "qs": [],
+    "gzip": true,
+    "timeout": "",
+    "useMtls": false,
+    "bodyType": "raw",
+    "contentType": "application/json",
+    "serializeUrl": false,
+    "shareCookies": false,
+    "parseResponse": true,
+    "followRedirect": true,
+    "useQuerystring": false,
+    "followAllRedirects": false,
+    "rejectUnauthorized": true,
+    "url": "https://api.hubapi.com/crm/v3/objects/companies/search",
+    "data": "{\"filterGroups\": [{\"filters\": [{\"propertyName\": \"signal_score\", \"operator\": \"GTE\", \"value\": \"<SCORE_THRESHOLD>\"}, {\"propertyName\": \"lifecyclestage\", \"operator\": \"NEQ\", \"value\": \"customer\"}, {\"propertyName\": \"signal_routed_at\", \"operator\": \"NOT_HAS_PROPERTY\"}]}, {\"filters\": [{\"propertyName\": \"signal_score\", \"operator\": \"GTE\", \"value\": \"<SCORE_THRESHOLD>\"}, {\"propertyName\": \"lifecyclestage\", \"operator\": \"NEQ\", \"value\": \"customer\"}, {\"propertyName\": \"signal_routed_at\", \"operator\": \"LT\", \"value\": \"{{formatDate(addDays(now; -90); \"x\")}}\"}]}], \"sorts\": [{\"propertyName\": \"signal_score\", \"direction\": \"DESCENDING\"}], \"properties\": [\"name\", \"domain\", \"industry\", \"numberofemployees\", \"hubspot_owner_id\", \"signal_score\", \"signal_reasons\", \"holdout_group\"], \"limit\": 10}",
+    "method": "post",
+    "headers": [
+     {
+      "name": "Authorization",
+      "value": "Bearer <HUBSPOT_PRIVATE_APP_TOKEN>"
+     },
+     {
+      "name": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   },
+   "metadata": {
+    "designer": {
+     "x": 0,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 2,
+   "module": "builtin:BasicFeeder",
+   "version": 1,
+   "parameters": {},
+   "mapper": {
+    "array": "{{1.data.results}}"
+   },
+   "metadata": {
+    "designer": {
+     "x": 300,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 3,
+   "module": "builtin:BasicRouter",
+   "version": 1,
+   "metadata": {
+    "designer": {
+     "x": 600,
+     "y": 0
+    }
+   },
+   "routes": [
+    {
+     "flow": [
+      {
+       "id": 10,
+       "module": "google-sheets:addRow",
+       "version": 2,
+       "parameters": {
+        "__IMTCONN__": 0
+       },
+       "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "sheetId": "Signal log",
+        "spreadsheetId": "<SPREADSHEET_ID>",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "useColumnHeaders": false,
+        "valueInputOption": "RAW",
+        "insertUnformatted": false,
+        "values": {
+         "0": "{{formatDate(now; \"YYYY-MM-DD\")}}",
+         "1": "holdout",
+         "2": "{{2.id}}",
+         "3": "{{2.properties.name}}",
+         "4": "{{2.properties.signal_score}}",
+         "5": "{{2.properties.signal_reasons}}",
+         "6": "{{2.properties.hubspot_owner_id}}",
+         "7": ""
+        }
+       },
+       "metadata": {
+        "designer": {
+         "x": 900,
+         "y": 0
+        }
+       },
+       "filter": {
+        "name": "Holdout: log and mark, no task",
+        "conditions": [
+         [
+          {
+           "a": "{{2.properties.holdout_group}}",
+           "b": "true",
+           "o": "text:equal:ci"
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": 11,
+       "module": "http:ActionSendData",
+       "version": 3,
+       "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+       },
+       "mapper": {
+        "ca": "",
+        "qs": [],
+        "gzip": true,
+        "timeout": "",
+        "useMtls": false,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "serializeUrl": false,
+        "shareCookies": false,
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "followAllRedirects": false,
+        "rejectUnauthorized": true,
+        "url": "https://api.hubapi.com/crm/v3/objects/companies/{{2.id}}",
+        "data": "{\"properties\":{\"signal_routed_at\":\"{{formatDate(now; \"YYYY-MM-DD\")}}\"}}",
+        "method": "patch",
+        "headers": [
+         {
+          "name": "Authorization",
+          "value": "Bearer <HUBSPOT_PRIVATE_APP_TOKEN>"
+         },
+         {
+          "name": "Content-Type",
+          "value": "application/json"
+         }
+        ]
+       },
+       "metadata": {
+        "designer": {
+         "x": 1200,
+         "y": 0
+        }
+       }
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "id": 20,
+       "module": "http:MakeRequest",
+       "version": 4,
+       "parameters": {
+        "authenticationType": "noAuth"
+       },
+       "mapper": {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "post",
+        "headers": [
+         {
+          "name": "x-api-key",
+          "value": "<ANTHROPIC_API_KEY>"
+         },
+         {
+          "name": "anthropic-version",
+          "value": "2023-06-01"
+         }
+        ],
+        "contentType": "json",
+        "inputMethod": "jsonString",
+        "parseResponse": true,
+        "jsonStringBodyContent": "{\"model\": \"<CLAUDE_MODEL>\", \"max_tokens\": 300, \"system\": \"You prepare a short brief for a sales development rep who will contact this account today. Use only the facts given; never invent people, numbers or events. Return one line of plain text in three parts separated by ' | ': WHY NOW (the strongest signal in plain words) | WHO (the role most likely to care, not a name) | OPENER (one sentence the rep can say, referring to what the team is doing, never to tracking). No quotes, no line breaks.\", \"messages\": [{\"role\": \"user\", \"content\": \"Company: {{replace(replace(ifempty(2.properties.name; \"n/a\"); \"/\\x22/g\"; \"'\"); \"/\\n/g\"; \" \")}}. Industry: {{replace(replace(ifempty(2.properties.industry; \"n/a\"); \"/\\x22/g\"; \"'\"); \"/\\n/g\"; \" \")}}. Employees: {{replace(replace(ifempty(2.properties.numberofemployees; \"n/a\"); \"/\\x22/g\"; \"'\"); \"/\\n/g\"; \" \")}}. Signals in the last 14 days: {{replace(replace(ifempty(2.properties.signal_reasons; \"n/a\"); \"/\\x22/g\"; \"'\"); \"/\\n/g\"; \" \")}}.\"}]}"
+       },
+       "metadata": {
+        "designer": {
+         "x": 900,
+         "y": 0
+        }
+       },
+       "filter": {
+        "name": "Has an owner: brief + task",
+        "conditions": [
+         [
+          {
+           "a": "{{2.properties.holdout_group}}",
+           "b": "true",
+           "o": "text:notequal:ci"
+          },
+          {
+           "a": "{{2.properties.hubspot_owner_id}}",
+           "o": "exist"
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": 21,
+       "module": "http:ActionSendData",
+       "version": 3,
+       "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+       },
+       "mapper": {
+        "ca": "",
+        "qs": [],
+        "gzip": true,
+        "timeout": "",
+        "useMtls": false,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "serializeUrl": false,
+        "shareCookies": false,
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "followAllRedirects": false,
+        "rejectUnauthorized": true,
+        "url": "https://api.hubapi.com/crm/v3/objects/tasks",
+        "data": "{\"properties\": {\"hs_task_subject\": \"Signal: {{replace(replace(ifempty(2.properties.name; \"n/a\"); \"/\\x22/g\"; \"'\"); \"/\\n/g\"; \" \")}} (score {{2.properties.signal_score}})\", \"hs_task_body\": \"{{replace(20.data.content[1].text; \"/\\x22/g\"; \"'\")}} -- Signals: {{replace(replace(ifempty(2.properties.signal_reasons; \"n/a\"); \"/\\x22/g\"; \"'\"); \"/\\n/g\"; \" \")}}\", \"hs_timestamp\": \"{{formatDate(addDays(now; 1); \"YYYY-MM-DDTHH:mm:ss.SSS[Z]\"; \"UTC\")}}\", \"hubspot_owner_id\": \"{{2.properties.hubspot_owner_id}}\", \"hs_task_priority\": \"HIGH\", \"hs_task_type\": \"CALL\", \"hs_task_status\": \"NOT_STARTED\"}, \"associations\": [{\"to\": {\"id\": \"{{2.id}}\"}, \"types\": [{\"associationCategory\": \"HUBSPOT_DEFINED\", \"associationTypeId\": 192}]}]}",
+        "method": "post",
+        "headers": [
+         {
+          "name": "Authorization",
+          "value": "Bearer <HUBSPOT_PRIVATE_APP_TOKEN>"
+         },
+         {
+          "name": "Content-Type",
+          "value": "application/json"
+         }
+        ]
+       },
+       "metadata": {
+        "designer": {
+         "x": 1200,
+         "y": 0
+        }
+       }
+      },
+      {
+       "id": 22,
+       "module": "http:ActionSendData",
+       "version": 3,
+       "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+       },
+       "mapper": {
+        "ca": "",
+        "qs": [],
+        "gzip": true,
+        "timeout": "",
+        "useMtls": false,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "serializeUrl": false,
+        "shareCookies": false,
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "followAllRedirects": false,
+        "rejectUnauthorized": true,
+        "url": "https://api.hubapi.com/crm/v3/objects/companies/{{2.id}}",
+        "data": "{\"properties\":{\"signal_routed_at\":\"{{formatDate(now; \"YYYY-MM-DD\")}}\"}}",
+        "method": "patch",
+        "headers": [
+         {
+          "name": "Authorization",
+          "value": "Bearer <HUBSPOT_PRIVATE_APP_TOKEN>"
+         },
+         {
+          "name": "Content-Type",
+          "value": "application/json"
+         }
+        ]
+       },
+       "metadata": {
+        "designer": {
+         "x": 1500,
+         "y": 0
+        }
+       }
+      },
+      {
+       "id": 23,
+       "module": "google-sheets:addRow",
+       "version": 2,
+       "parameters": {
+        "__IMTCONN__": 0
+       },
+       "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "sheetId": "Signal log",
+        "spreadsheetId": "<SPREADSHEET_ID>",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "useColumnHeaders": false,
+        "valueInputOption": "RAW",
+        "insertUnformatted": false,
+        "values": {
+         "0": "{{formatDate(now; \"YYYY-MM-DD\")}}",
+         "1": "routed",
+         "2": "{{2.id}}",
+         "3": "{{2.properties.name}}",
+         "4": "{{2.properties.signal_score}}",
+         "5": "{{2.properties.signal_reasons}}",
+         "6": "{{2.properties.hubspot_owner_id}}",
+         "7": "{{replace(20.data.content[1].text; \"/\\x22/g\"; \"'\")}}"
+        }
+       },
+       "metadata": {
+        "designer": {
+         "x": 1800,
+         "y": 0
+        }
+       }
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "id": 30,
+       "module": "google-sheets:addRow",
+       "version": 2,
+       "parameters": {
+        "__IMTCONN__": 0
+       },
+       "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "sheetId": "Signal log",
+        "spreadsheetId": "<SPREADSHEET_ID>",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "useColumnHeaders": false,
+        "valueInputOption": "RAW",
+        "insertUnformatted": false,
+        "values": {
+         "0": "{{formatDate(now; \"YYYY-MM-DD\")}}",
+         "1": "no owner",
+         "2": "{{2.id}}",
+         "3": "{{2.properties.name}}",
+         "4": "{{2.properties.signal_score}}",
+         "5": "{{2.properties.signal_reasons}}",
+         "6": "{{2.properties.hubspot_owner_id}}",
+         "7": ""
+        }
+       },
+       "metadata": {
+        "designer": {
+         "x": 900,
+         "y": 0
+        }
+       },
+       "filter": {
+        "name": "No owner: log for RevOps and mark",
+        "conditions": [
+         [
+          {
+           "a": "{{2.properties.holdout_group}}",
+           "b": "true",
+           "o": "text:notequal:ci"
+          },
+          {
+           "a": "{{2.properties.hubspot_owner_id}}",
+           "o": "notexist"
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": 31,
+       "module": "http:ActionSendData",
+       "version": 3,
+       "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+       },
+       "mapper": {
+        "ca": "",
+        "qs": [],
+        "gzip": true,
+        "timeout": "",
+        "useMtls": false,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "serializeUrl": false,
+        "shareCookies": false,
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "followAllRedirects": false,
+        "rejectUnauthorized": true,
+        "url": "https://api.hubapi.com/crm/v3/objects/companies/{{2.id}}",
+        "data": "{\"properties\":{\"signal_routed_at\":\"{{formatDate(now; \"YYYY-MM-DD\")}}\"}}",
+        "method": "patch",
+        "headers": [
+         {
+          "name": "Authorization",
+          "value": "Bearer <HUBSPOT_PRIVATE_APP_TOKEN>"
+         },
+         {
+          "name": "Content-Type",
+          "value": "application/json"
+         }
+        ]
+       },
+       "metadata": {
+        "designer": {
+         "x": 1200,
+         "y": 0
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "metadata": {
+  "instant": false,
+  "version": 1,
+  "scenario": {
+   "dlq": false,
+   "dataloss": false,
+   "maxErrors": 3,
+   "autoCommit": true,
+   "roundtrips": 1,
+   "sequential": false,
+   "confidential": false,
+   "freshVariables": false,
+   "autoCommitTriggerLast": true
+  }
+ },
+ "scheduling": {
+  "time": "07:30",
+  "type": "daily",
+  "days": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "interface": {
+  "input": [],
+  "output": []
+ }
+}

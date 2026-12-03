@@ -274,6 +274,34 @@ D["make-patterns"] = ("Make.com scheduling and cost patterns", [
     [("e", "step", "Error routes|onerror → Ignore|for 404 on polled APIs")],
 ], [("s", "c"), ("c", "r"), ("r", "w"), ("w", "e")])
 
+D["competitor-conquesting"] = ("Competitor conquesting: how the P1 tactics connect", [
+    [("ai", "src", "Auction Insights|who bids on your brand"), ("lib", "src", "Ad libraries · Reddit|their offers, buyers' words")],
+    [("s", "step", "Search: competitor brand|+ alternative · vs · pricing|bare brand = negative")],
+    [("lp", "out", "Comparison page|per competitor and intent|dated, checkable facts")],
+    [("cl", "step", "LinkedIn company list|their customers"), ("cs", "step", "Custom segment|per competitor")],
+    [("k", "human", "Kill line set before launch|cost per lead · lead → SQL")],
+], [("ai", "s"), ("lib", "s"), ("s", "lp"), ("lp", "cl"), ("lp", "cs"), ("cl", "k"), ("cs", "k")],
+    "Platform rules and GDPR draw the line; tactics outside it are listed separately, not ranked.")
+
+D["market-watchdog"] = ("Market-relative watchdog (Apps Script)", [
+    [("ex", "src", "Ad export|campaign + ad names|spend · leads · qualified")],
+    [("n", "step", "Parse the naming convention|market · concept · format|country from the name")],
+    [("c", "step", "Market × concept cells|vs rolling median|of the same market"), ("dq", "out", "Data quality|holes reported, not used")],
+    [("d", "out", "Daily control|over · watch · learning|paid above market"), ("m", "out", "Monthly concept choice|pick per market")],
+    [("h", "human", "Decision log|people decide")],
+], [("ex", "n"), ("n", "c"), ("n", "dq"), ("c", "d"), ("c", "m"), ("d", "h"), ("m", "h")],
+    "No cell is judged before it has spent what 20 qualified leads cost in its market.")
+
+D["intent-signals-to-bdr"] = ("Intent signals → BDR tasks", [
+    [("p", "src", "Product events|in the CRM"), ("w", "src", "Pricing-page visits|third-party intent")],
+    [("sc", "step", "CRM score + reasons|rule sales can read")],
+    [("mk", "step", "Make, weekdays 07:30|top N by score|N = rep capacity")],
+    [("b", "ai", "Claude brief|why now · who · opener"), ("ho", "step", "Holdout|no task"), ("no", "step", "No owner|for RevOps")],
+    [("t", "out", "CRM call task|for the account owner"), ("lg", "out", "Log sheet|every account, every group")],
+    [("r", "human", "Readout every 2 weeks|meetings: routed vs holdout")],
+], [("p", "sc"), ("w", "sc"), ("sc", "mk"), ("mk", "ho"), ("mk", "b"), ("mk", "no"), ("b", "t"), ("ho", "lg"), ("no", "lg"), ("t", "r"), ("lg", "r")],
+    "The kill line is written before launch: no lift over the holdout after ~150 accounts means stop.")
+
 for k, (title, cols, edges, *cap) in D.items():
     render(k, title, cols, edges, cap[0] if cap else "")
 print(f"{len(D)} diagrams → {OUT}")
