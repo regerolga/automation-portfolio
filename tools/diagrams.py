@@ -194,6 +194,17 @@ D["ads-radar"] = ("Ads Radar: platform updates digest", [
 ], [("rss", "mk"), ("mk", "raw"), ("raw", "ll"), ("ll", "em")],
     "Collection is cheap and daily; judgement runs once a week on the whole batch.")
 
+D["ads-radar-monthly-digest"] = ("Ads Radar: monthly digest skill", [
+    [("w", "src", "4–5 weekly digests|from the mailbox")],
+    [("g", "step", "Gap check|every week of the|month accounted for")],
+    [("m", "ai", "Merge stories|one change = one item|latest state wins")],
+    [("v", "ai", "Re-check dates|primary source, today|official vs practitioners")],
+    [("r", "ai", "Group by action|on by default · bidding|measurement · formats|didn't happen")],
+    [("d", "out", "Monthly digest"), ("p", "out", "LinkedIn post|links in first comment")],
+    [("h", "human", "Read, edit, post")],
+], [("w", "g"), ("g", "m"), ("m", "v"), ("v", "r"), ("r", "d"), ("r", "p"), ("p", "h")],
+    "A paused launch from week 1 must not survive into the monthly list as 'coming soon'.")
+
 D["competitor-hiring-monitor"] = ("Competitor hiring monitor", [
     [("cl", "src", "Company list|name · ATS · board slug")],
     [("gh", "step", "Greenhouse / Ashby|public board APIs (GET)"), ("wd", "step", "Workday CXS|POST + paging"),

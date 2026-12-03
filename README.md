@@ -25,7 +25,7 @@ Everything was built for an employer or clients, so company names, account data 
 | | [Intent signals → BDR tasks](crm-abm/intent-signals-to-bdr.md) | Accounts showing buying signals become call tasks with a brief, measured against a holdout |
 | **SEO & AEO** | [Technical SEO audit package](seo-aeo/technical-seo-audit.md) | A crawl triaged into a workbook and one ticket developers can act on |
 | | [AI-answer visibility](seo-aeo/ai-answer-visibility.md) | Share of voice in ChatGPT, Perplexity and AI Overviews, turned into outreach |
-| **Market intelligence** | [Ads Radar](market-intel/ads-radar.md) | Daily platform news collection, weekly LLM digest of what changed |
+| **Market intelligence** | [Ads Radar](market-intel/ads-radar.md) | Platform news collected three times a week, a weekly LLM digest, and a [monthly roll-up skill](market-intel/skills/ads-radar-monthly-digest/SKILL.md) |
 | | [Competitor hiring monitor](market-intel/competitor-hiring-monitor.md) | Competitors' new marketing roles from public job boards |
 | | [Demand index for marketing roles](market-intel/role-demand-index.md) | A weekly count of open roles from a public job API |
 | | [Competitive one-pager](market-intel/competitive-one-pager.md) | A domain and its competitors on one page of charts, in hours |
