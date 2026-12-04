@@ -21,6 +21,14 @@ The most useful kills were angles inside a channel. On paid social, "benchmark" 
 
 Most sales-qualified deals had a paid touch somewhere in the path even when the last click was organic or direct. Reporting only paid-sourced deals undercounts the channel. Reporting every touched deal overcounts it. I reported both numbers side by side and named which one I was making decisions on.
 
+## What it changed
+
+Business figures stay out of this repo, so these are ratios and directions.
+
+- **Budget moved between regions.** One region brought about 70% of inbound leads at the lowest cost per lead, but only about 6% of its MQLs became SQLs. In Europe it was about 25%. I took the calculation to leadership instead of defending the region's budget and proposed moving money to Europe. Cost per MQL went up, the SQL target for the half-year was met, and the proposal was accepted.
+- **Brand search kept, with evidence.** The question was whether paid brand search only bought clicks we would get organically anyway. We paused the brand campaign in the UK for two weeks and kept it running in the US as the control, with the KPI and stop rule set in advance. Paid brand clicks moved to organic, but conversions in the UK fell by about 20%, so the campaign went back on.
+- **Counting held meetings, not requested ones.** When the CRM stage for requested meetings was taken out of the gate, blended cost per meeting for that month more than doubled, and some channel and region cells that had looked ready to scale had no held meetings at all. Their scale decisions went back to "rework".
+
 ## Files
 
 - Change tracking that makes the weekly read possible: [`campaign-change-log`](campaign-change-log.md)

@@ -10,10 +10,11 @@ Everything was built for an employer or clients, so company names, account data 
 
 | Area | Case | What it shows |
 |---|---|---|
+| **Experiments & measurement** | [Test-and-learn framework](paid-media/experiment-framework.md) | Gates, kill criteria and a decision log for B2B paid, plus what it changed: a budget shift between regions and a brand-search geo holdout |
+| | [Intent signals → BDR tasks](crm-abm/intent-signals-to-bdr.md) | Accounts showing buying signals become call tasks with a brief, measured against a holdout |
+| | [Testing ChatGPT Ads](paid-media/chatgpt-ads-test.md) | An early test of a new channel: setup, pixel traps, how to read the result |
 | **Paid media** | [Cross-channel spend pacing](paid-media/spend-pacing.md) | Daily month-to-date spend across four platforms, one sheet and one email |
 | | [Campaign change log](paid-media/campaign-change-log.md) | Every budget, bid and tracking change logged, then shown next to KPI shifts |
-| | [Testing ChatGPT Ads](paid-media/chatgpt-ads-test.md) | An early test of a new channel: setup, pixel traps, how to read the result |
-| | [Test-and-learn framework](paid-media/experiment-framework.md) | Gates, kill criteria and a decision log for B2B paid |
 | | [Ad account audit](paid-media/ad-account-audit.md) | A repeatable audit with findings ranked by severity |
 | | [Competitor conquesting playbook](paid-media/competitor-conquesting.md) | 14 tactics ranked by effect, cost and risk, where the line is, plus a [hack bank](paid-media/hack-bank.md) |
 | | [Market-relative watchdog (Apps Script)](paid-media/market-watchdog.md) | **Working template with tests:** each market × concept against its own market, daily, with a monthly concept pick |
@@ -22,7 +23,6 @@ Everything was built for an employer or clients, so company names, account data 
 | | [Weekly dashboard with a watchdog](reporting-dashboards/weekly-dashboard-watchdog.md) | Staggered ingests and an alert before a broken dashboard reaches the client |
 | | [Weekly dashboard from exports](reporting-dashboards/weekly-paid-dashboard-from-exports.md) | When there is no API: exports, goal hygiene, hypothesis backlog, decision log |
 | **CRM & ABM** | [LinkedIn ABM → CRM](crm-abm/linkedin-abm.md) | Engaged companies → decision makers → CRM → Conversation Ad |
-| | [Intent signals → BDR tasks](crm-abm/intent-signals-to-bdr.md) | Accounts showing buying signals become call tasks with a brief, measured against a holdout |
 | **SEO & AEO** | [Technical SEO audit package](seo-aeo/technical-seo-audit.md) | A crawl triaged into a workbook and one ticket developers can act on |
 | | [AI-answer visibility](seo-aeo/ai-answer-visibility.md) | Share of voice in ChatGPT, Perplexity and AI Overviews, turned into outreach |
 | **Market intelligence** | [Ads Radar](market-intel/ads-radar.md) | Platform news collected three times a week, a weekly LLM digest, and a [monthly roll-up skill](market-intel/skills/ads-radar-monthly-digest/SKILL.md) |
