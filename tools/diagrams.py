@@ -313,6 +313,17 @@ D["intent-signals-to-bdr"] = ("Intent signals → BDR tasks", [
 ], [("p", "sc"), ("w", "sc"), ("sc", "mk"), ("mk", "ho"), ("mk", "b"), ("mk", "no"), ("b", "t"), ("ho", "lg"), ("no", "lg"), ("t", "r"), ("lg", "r")],
     "The kill line is written before launch: no lift over the holdout after ~150 accounts means stop.")
 
+D["local-service-landing"] = ("Landing page for a local service, without the client's developer", [
+    [("b", "human", "Brief|verified facts · what|they don't do · who answers")],
+    [("m", "step", "Message map|search cluster → promise|→ proof → next step")],
+    [("p", "step", "One static page|client's brand · phone first|form → webhook → lead log")],
+    [("t", "step", "Measurement|consent · Ads + GA4|click IDs · test lead")],
+    [("q", "out", "QA script + manual checks|HTTPS · legal · 390 px")],
+    [("g", "human", "Spend gate + stop rule|written before the switch")],
+    [("d", "out", "Decision log|keep · iterate · roll back")],
+], [("b", "m"), ("m", "p"), ("p", "t"), ("t", "q"), ("q", "g"), ("g", "d")],
+    "Small accounts never reach significance on conversion rate, so the test is a pre-registered decision rule.")
+
 for k, (title, cols, edges, *cap) in D.items():
     render(k, title, cols, edges, cap[0] if cap else "")
 print(f"{len(D)} diagrams → {OUT}")

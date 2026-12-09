@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{SERVICE}} in {{CITY}} – {{COMPANY_BRAND}}</title>
+<meta name="description" content="{{META_DESCRIPTION_150_CHARS}}">
+<!-- Ad landing page that duplicates main-site content: keep noindex. Remove if the page should rank organically. -->
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="{{FAVICON_URL}}">
+<link rel="preload" href="assets/font.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Brand Sans";src:url(assets/font.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* BRAND: replace these colours with the client's (check button contrast >= 4.5:1) */
+:root{--navy:#002155;--navy-dark:#001638;--ink:#31445b;--muted:#5f6f82;--line:#e2e2dc;--bg:#f8f8f5;--orange:#b94f09;--orange-hover:#9e4307;--accent:#db6412;--ok:#1f7a4d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Brand Sans",Arial,sans-serif;font-size:17px;font-weight:430;color:var(--ink);line-height:1.65;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--navy)}
+a.tel{white-space:nowrap}
+.wrap{max-width:1200px;margin:0 auto;padding:0 38px}
+h1,h2,h3{font-weight:670;color:var(--navy);margin:0}
+h1{font-size:clamp(34px,4.3vw,55px);line-height:1.08;letter-spacing:-.035em;margin:0 0 24px}
+h2{font-size:clamp(28px,2.9vw,36px);line-height:1.08;letter-spacing:-.035em;margin:0 0 18px}
+h3{font-size:20px;line-height:1.2;letter-spacing:-.035em;margin:0 0 10px}
+p{margin:0 0 14px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:760;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin:0 0 20px}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--accent);flex:none}
+.on-dark .eyebrow,.on-dark h2,.on-dark h3{color:#fff}
+/* Header */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:82px;gap:16px}
+header img{height:44px;width:auto;display:block}
+.hdr-right{display:flex;align-items:center;gap:22px}
+.hdr-phone{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--navy);text-decoration:none;white-space:nowrap}
+.hdr-wa{display:flex;color:var(--navy)}
+.logo{display:block;flex:none}
+.hdr-home{font-size:14.5px;font-weight:600;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.hdr-home:after{content:"→";color:var(--accent)}
+.hdr-home:hover{text-decoration:underline}
+.ico{width:18px;height:18px;flex:none}
+/* Buttons */
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 25px;border-radius:3px;font:inherit;font-weight:730;font-size:15px;line-height:1.2;text-decoration:none;border:0;cursor:pointer;transition:background .15s}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:var(--orange-hover)}
+.btn-sm{padding:13px 19px;font-size:14.5px}
+.link-phone{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--navy);text-decoration:none}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-white:hover{background:#eef0f4}
+.btn-ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+/* Hero */
+.hero{background:var(--bg);padding:72px 0 80px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+.lead{font-size:18px;line-height:1.7;margin:0 0 26px;max-width:600px}
+.facts{list-style:none;padding:0;margin:0 0 34px;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.facts li{position:relative;padding-left:28px;font-size:16px;line-height:1.45}
+.facts li:before{content:"";position:absolute;left:2px;top:5px;width:11px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.note{font-size:14px;color:var(--muted);margin:22px 0 0}
+.note strong{color:var(--navy)}
+/* Form card */
+.card{background:#fff;border:1px solid var(--line);border-radius:3px;padding:34px 32px;box-shadow:0 24px 60px -30px rgba(0,33,85,.25);position:relative}
+.card:before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:var(--accent)}
+.card h3{font-size:24px;margin:0 0 6px}
+.card .sub{font-size:15px;color:var(--muted);margin:0 0 6px}
+form label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin:16px 0 6px}
+form input,form select,form textarea{width:100%;padding:12px 14px;border:1px solid #cfd3da;border-radius:3px;font:inherit;font-size:15.5px;color:var(--navy);background:#fff;transition:border-color .15s,box-shadow .15s}
+form select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23002155' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,33,85,.12)}
+form textarea{min-height:92px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hp{position:absolute;left:-5000px;height:0;overflow:hidden}
+.consent-note{font-size:12.5px;line-height:1.5;color:var(--muted);margin:16px 0 14px}
+.consent-note a{color:var(--muted)}
+form .btn{width:100%}
+.form-msg{display:none;padding:14px;border-radius:3px;margin-top:14px;font-size:15px;line-height:1.5}
+.form-msg.ok{display:block;background:#e8f5ee;color:var(--ok)}
+.form-msg.err{display:block;background:#fdecec;color:#a12626}
+/* Sections */
+section{padding:104px 0}
+section.alt{background:var(--bg)}
+.sec-head{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;align-items:end;margin-bottom:52px}
+.sec-head p{color:var(--muted);margin:0 0 6px;font-size:16px}
+.cells{display:grid;border:1px solid var(--line);background:#fff}
+.cells.c3{grid-template-columns:repeat(3,1fr)}
+.cells.c4{grid-template-columns:repeat(4,1fr)}
+.cell{padding:30px 28px 34px;border-right:1px solid var(--line);position:relative}
+.cell:last-child{border-right:0}
+.cell p{font-size:15.5px;color:var(--ink);margin:0}
+.num{font-size:12px;font-weight:760;letter-spacing:.1em;color:var(--navy)}
+.cell .num{position:absolute;top:28px;right:28px}
+.c4 .cell .num{position:static;display:block;margin-bottom:48px}
+.cell .ic{width:30px;height:30px;color:var(--accent);margin-bottom:52px;display:block}
+/* Dark section */
+.dark{background:var(--navy-dark);color:#c9d2e0}
+.dark .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start}
+.dark ul.plain{margin:18px 0 0;padding:0;list-style:none}
+.dark ul.plain li{padding:8px 0 8px 24px;position:relative;border-bottom:1px solid rgba(255,255,255,.08)}
+.dark ul.plain li:before{content:"";position:absolute;left:0;top:19px;width:12px;height:2px;background:var(--accent)}
+.rows .r{display:grid;grid-template-columns:48px 1fr 1.3fr;gap:20px;padding:28px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.rows .r:first-child{border-top:1px solid rgba(255,255,255,.14)}
+.rows .num{color:var(--accent)}
+.rows h3{color:#fff;font-size:19px;margin:0}
+.rows p{margin:0;font-size:15.5px;color:#b9c4d6}
+/* FAQ */
+.faq .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+.faq .grid > div:first-child p{color:var(--muted)}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-weight:700;font-size:17px;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-weight:300;font-size:28px;line-height:1;color:var(--accent);transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin:-6px 0 24px;max-width:640px}
+/* CTA */
+.cta-band{background:var(--navy);padding:80px 0}
+.cta-band .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center}
+.cta-band p{color:#c9d2e0;margin:0}
+.cta-side{display:flex;flex-direction:column;align-items:flex-start;gap:18px;justify-self:end}
+.cta-side .link-phone{color:#fff;font-size:17px}
+/* Footer */
+footer{padding:40px 0;font-size:14px;color:var(--muted);background:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer img{height:34px;width:auto;display:block}
+footer p{margin:0}
+footer nav a{color:var(--muted);margin-left:20px;text-decoration:none}
+footer nav a:hover{color:var(--navy)}
+/* Cookie */
+#cookie{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:3px;box-shadow:0 20px 60px rgba(0,22,56,.25);padding:22px 24px;z-index:50;display:none;font-size:14.5px;line-height:1.55}
+#cookie:before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:var(--accent)}
+#cookie strong{color:var(--navy);font-size:16px}
+#cookie .btns{margin-top:16px;gap:12px}
+#cookie .btn{padding:12px 20px;font-size:14px}
+.mobile-bar{display:none}
+.dtr{}
+@media (max-width:980px){
+ .hero .wrap,.sec-head,.dark .grid,.faq .grid,.cta-band .wrap{grid-template-columns:1fr;gap:40px}
+ .cells.c3,.cells.c4{grid-template-columns:1fr 1fr}
+ .cell{border-bottom:1px solid var(--line)}
+ .cta-side{justify-self:start}
+ .sec-head{gap:14px;margin-bottom:36px}
+ section{padding:72px 0}
+}
+@media (max-width:640px){
+ .wrap{padding:0 16px}
+ header .wrap{height:66px}
+ header img{height:34px}
+ .hdr-phone span,.hdr-wa,.hdr-right .btn{display:none}
+ .hdr-home{font-size:13.5px}
+ .hero{padding:44px 0 52px}
+ .facts{grid-template-columns:1fr}
+ .cells.c3,.cells.c4{grid-template-columns:1fr}
+ .cell{border-right:0}
+ .cell .ic{margin-bottom:24px}
+ .c4 .cell .num{margin-bottom:18px}
+ .card{padding:26px 20px}
+ .row2{grid-template-columns:1fr}
+ .rows .r{grid-template-columns:36px 1fr}
+ .rows .r p{grid-column:2}
+ footer nav a{margin:0 20px 0 0}
+ .mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff;border-top:1px solid var(--line)}
+ .mobile-bar a{flex:1;text-align:center;padding:15px 8px;font-weight:730;font-size:15px;text-decoration:none;color:var(--navy)}
+ .mobile-bar a.call{background:var(--orange);color:#fff}
+ body{padding-bottom:54px}
+ #cookie{bottom:66px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="{{MAIN_SITE_URL}}" aria-label="{{COMPANY_BRAND}} home"><img src="{{LOGO_URL}}" alt="{{COMPANY_LEGAL_NAME}}" width="180" height="44"></a>
+  <div class="hdr-right">
+   <a class="hdr-home" href="{{MAIN_SITE_URL}}">{{MAIN_SITE_LINK_TEXT}}</a>
+   <a class="hdr-phone tel" href="tel:{{PHONE_E164}}" aria-label="{{PHONE_DISPLAY}}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>{{PHONE_DISPLAY}}</span></a>
+   <!-- Messenger link: delete this <a> if the business has no messenger number -->
+   <a class="hdr-wa" href="https://wa.me/{{WHATSAPP_DIGITS}}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.2-2.2l.8-1-1-2z" stroke-width="1.3"/></svg></a>
+   <a class="btn btn-primary btn-sm" href="#request">{{CTA_SHORT}}</a>
+  </div>
+ </div>
+</header>
+
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow">{{SERVICE}} · {{CITY}}</p>
+   <h1 id="h1">{{H1_WITH_SEARCH_PHRASE}}</h1>
+   <p class="lead">{{LEAD_2_3_SENTENCES: what you do, for whom, what happens first}}</p>
+   <ul class="facts">
+    <li>{{FACT_1_VERIFIED e.g. guild membership}}</li>
+    <li>{{FACT_2_VERIFIED e.g. site visit before every quote}}</li>
+    <li>{{FACT_3_VERIFIED e.g. quote within 24 h after the visit}}</li>
+    <li>{{FACT_4_VERIFIED e.g. reply within 1 h on working days}}</li>
+    <li>{{FACT_5_VERIFIED service-specific}}</li>
+    <li>{{FACT_6_VERIFIED e.g. languages spoken}}</li>
+   </ul>
+   <div class="btns">
+    <a class="btn btn-primary" href="#request">{{CTA_MAIN}}</a>
+    <a class="link-phone tel" href="tel:{{PHONE_E164}}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{{PHONE_DISPLAY}}</a>
+   </div>
+   <p class="note"><strong>{{HOURS_LABEL}}</strong> {{HOURS}} · {{EXCLUSION_SHORT e.g. No small jobs}}</p>
+  </div>
+
+  <div class="card" id="request">
+   <h3>{{CTA_MAIN}}</h3>
+   <p class="sub">{{RESPONSE_PROMISE}}</p>
+   <form id="lead" novalidate>
+    <label for="f-role">{{LABEL_ROLE}}</label>
+    <select id="f-role" name="role">
+     <option>{{ROLE_1}}</option>
+     <option>{{ROLE_2}}</option>
+     <option>{{ROLE_3}}</option>
+     <option>{{ROLE_OTHER}}</option>
+    </select>
+    <div class="row2">
+     <div>
+      <label for="f-object">{{LABEL_OBJECT}}</label>
+      <select id="f-object" name="object">
+       <option>{{OBJECT_1}}</option>
+       <option>{{OBJECT_2}}</option>
+       <option>{{OBJECT_3}}</option>
+      </select>
+     </div>
+     <div>
+      <label for="f-size">{{LABEL_SIZE e.g. units / devices}}</label>
+      <input id="f-size" name="size" inputmode="numeric" placeholder="{{SIZE_EXAMPLE}}">
+     </div>
+    </div>
+    <label for="f-area">{{LABEL_AREA}}</label>
+    <input id="f-area" name="area" placeholder="{{AREA_EXAMPLE}}">
+    <label for="f-name">{{LABEL_NAME}} *</label>
+    <input id="f-name" name="name" autocomplete="name" required>
+    <div class="row2">
+     <div>
+      <label for="f-phone">{{LABEL_PHONE}} *</label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
+     </div>
+     <div>
+      <label for="f-email">{{LABEL_EMAIL}}</label>
+      <input id="f-email" name="email" type="email" autocomplete="email">
+     </div>
+    </div>
+    <label for="f-msg">{{LABEL_MESSAGE}}</label>
+    <textarea id="f-msg" name="message" placeholder="{{MESSAGE_EXAMPLE: typical problems in the visitor's words}}"></textarea>
+    <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="consent-note">{{FORM_CONSENT_TEXT}} <a href="{{PRIVACY_URL}}" target="_blank" rel="noopener">{{PRIVACY_LINK_TEXT}}</a>.</p>
+    <button class="btn btn-primary" type="submit">{{SUBMIT_TEXT}}</button>
+    <div class="form-msg" id="form-msg" role="status"></div>
+   </form>
+  </div>
+ </div>
+</div>
+
+<section id="triggers">
+ <div class="wrap">
+  <div class="sec-head">
+   <div><p class="eyebrow">{{EYEBROW_TRIGGERS}}</p><h2>{{H2_WHEN_IS_IT_NEEDED}}</h2></div>
+   <p>{{TRIGGERS_SUBLINE}}</p>
+  </div>
+  <div class="cells c3">
+   <div class="cell"><span class="num">01</span><h3>{{TRIGGER_1_TITLE}}</h3><p>{{TRIGGER_1_SYMPTOMS}}</p></div>
+   <div class="cell"><span class="num">02</span><h3>{{TRIGGER_2_TITLE}}</h3><p>{{TRIGGER_2_SYMPTOMS}}</p></div>
+   <div class="cell"><span class="num">03</span><h3>{{TRIGGER_3_TITLE}}</h3><p>{{TRIGGER_3_SYMPTOMS}}</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="dark on-dark" id="cost">
+ <div class="wrap grid">
+  <div>
+   <p class="eyebrow">{{EYEBROW_COST_OR_RULES}}</p>
+   <h2>{{H2_COST_OR_RULES}}</h2>
+   <p>{{COST_INTRO e.g. no flat price without a site visit; the price depends on:}}</p>
+   <ul class="plain">
+    <li>{{COST_DRIVER_1 or RULE_1_DATED}}</li>
+    <li>{{COST_DRIVER_2 or RULE_2_DATED}}</li>
+    <li>{{COST_DRIVER_3 or RULE_3_DATED}}</li>
+    <li>{{COST_DRIVER_4 or RULE_4_DATED}}</li>
+   </ul>
+   <p style="margin-top:22px">{{COST_OUTRO}}</p>
+  </div>
+  <div>
+   <p class="eyebrow">{{EYEBROW_WHY_US}}</p>
+   <div class="rows">
+    <div class="r"><span class="num">01</span><h3>{{PROOF_1_TITLE}}</h3><p>{{PROOF_1_CHECKABLE_DETAIL}}</p></div>
+    <div class="r"><span class="num">02</span><h3>{{PROOF_2_TITLE}}</h3><p>{{PROOF_2_CHECKABLE_DETAIL}}</p></div>
+    <div class="r"><span class="num">03</span><h3>{{PROOF_3_TITLE}}</h3><p>{{PROOF_3_CHECKABLE_DETAIL}}</p></div>
+    <div class="r"><span class="num">04</span><h3>{{PROOF_4_TITLE}}</h3><p>{{PROOF_4_CHECKABLE_DETAIL}}</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="process">
+ <div class="wrap">
+  <div class="sec-head">
+   <div><p class="eyebrow">{{EYEBROW_PROCESS}}</p><h2>{{H2_PROCESS}}</h2></div>
+   <p>{{PROCESS_SUBLINE}}</p>
+  </div>
+  <div class="cells c4">
+   <div class="cell"><span class="num">01</span><h3>{{STEP_1_TITLE e.g. Request}}</h3><p>{{STEP_1_TEXT with the response promise.}}</p></div>
+   <div class="cell"><span class="num">02</span><h3>{{STEP_2_TITLE e.g. Site visit}}</h3><p>{{STEP_2_TEXT what is checked on site.}}</p></div>
+   <div class="cell"><span class="num">03</span><h3>{{STEP_3_TITLE e.g. Quote}}</h3><p>{{STEP_3_TEXT with the quote-time promise.}}</p></div>
+   <div class="cell"><span class="num">04</span><h3>{{STEP_4_TITLE e.g. Work}}</h3><p>{{STEP_4_TEXT how dates are agreed.}}</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt faq" id="faq">
+ <div class="wrap grid">
+  <div>
+   <p class="eyebrow">FAQ</p>
+   <h2>{{H2_FAQ}}</h2>
+   <p>{{FAQ_SIDE_TEXT}} <a class="tel" href="tel:{{PHONE_E164}}">{{PHONE_DISPLAY}}</a></p>
+  </div>
+  <div>
+   <details><summary>{{FAQ_1_Q the main objection}}</summary><p>{{FAQ_1_A}}</p></details>
+   <details><summary>{{FAQ_2_Q}}</summary><p>{{FAQ_2_A}}</p></details>
+   <details><summary>{{FAQ_3_Q}}</summary><p>{{FAQ_3_A}}</p></details>
+   <details><summary>{{FAQ_4_Q what you do NOT do}}</summary><p>{{FAQ_4_A honest no}}</p></details>
+  </div>
+ </div>
+</section>
+
+<div class="cta-band on-dark">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow">{{EYEBROW_NEXT_STEP}}</p>
+   <h2>{{H2_FINAL_CTA}}</h2>
+   <p>{{HOURS}} · {{RESPONSE_PROMISE_SHORT}}</p>
+  </div>
+  <div class="cta-side">
+   <a class="btn btn-white" href="#request">{{SUBMIT_TEXT}}</a>
+   <a class="link-phone tel" href="tel:{{PHONE_E164}}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{{PHONE_DISPLAY}}</a>
+  </div>
+ </div>
+</div>
+
+<footer>
+ <div class="wrap">
+  <a class="logo" href="{{MAIN_SITE_URL}}" aria-label="{{COMPANY_BRAND}} home"><img src="{{LOGO_URL}}" alt="{{COMPANY_LEGAL_NAME}}" width="140" height="34"></a>
+  <p>{{COMPANY_LEGAL_NAME}} · {{ADDRESS}} · {{REGISTRATION_OR_GUILD_NO}}</p>
+  <nav>
+   <a href="{{MAIN_SITE_URL}}">{{MAIN_SITE_DOMAIN}}</a>
+   <a href="{{IMPRINT_URL}}" target="_blank" rel="noopener">{{IMPRINT_LINK_TEXT}}</a>
+   <a href="{{PRIVACY_URL}}" target="_blank" rel="noopener">{{PRIVACY_LINK_TEXT}}</a>
+   <a href="#" id="cookie-settings">{{COOKIE_SETTINGS_TEXT}}</a>
+  </nav>
+ </div>
+</footer>
+
+<div class="mobile-bar">
+ <a class="call tel" href="tel:{{PHONE_E164}}">{{CALL_TEXT}}</a>
+ <a href="#request">{{REQUEST_TEXT}}</a>
+</div>
+
+<div id="cookie" role="dialog" aria-label="{{COOKIE_SETTINGS_TEXT}}">
+ <strong>{{COOKIE_TITLE}}</strong>
+ <p style="margin:8px 0 0">{{COOKIE_TEXT: which tools, why, only with consent}} <a href="{{PRIVACY_URL}}" target="_blank" rel="noopener">{{PRIVACY_LINK_TEXT}}</a>.</p>
+ <div class="btns">
+  <button class="btn btn-primary" id="c-yes" type="button">{{ACCEPT_TEXT}}</button>
+  <button class="btn btn-ghost" id="c-no" type="button">{{REJECT_TEXT}}</button>
+ </div>
+</div>
+
+<script>
+(function(){
+ // ===== CONFIG: replace before launch =====
+ var AW='{{ADS_TAG_ID}}';
+ var LEAD='{{ADS_LEAD_SEND_TO tag-id/label}}';
+ var PHONE='{{ADS_PHONE_SEND_TO tag-id/label}}';
+ var GA4='{{GA4_MEASUREMENT_ID}}';
+ var HOOK='{{FORM_WEBHOOK_URL}}';
+ var KEY='lp_consent';
+ var CC='{{COUNTRY_DIAL_CODE e.g. 49}}';   // for E.164 phone in enhanced conversions
+ var MSG_OK='{{FORM_OK_TEXT}}', MSG_ERR='{{FORM_ERROR_TEXT_WITH_PHONE}}', MSG_REQ='{{FORM_REQUIRED_TEXT}}';
+ var SENDING='{{SENDING_TEXT}}', SENT='{{SENT_TEXT}}';
+ // Optional dynamic H1: ?h=<key> from the ad's final URL suffix. Whitelist only; default H1 stays in the HTML.
+ var H1={/* 'key':'Headline text' */};
+ // =========================================
+
+ var t0=Date.now();
+ function e164(p){p=p.replace(/[^\d+]/g,'');if(p.charAt(0)==='+')return p;if(p.slice(0,2)==='00')return '+'+p.slice(2);if(p.charAt(0)==='0')return '+'+CC+p.slice(1);return p}
+ // keep click IDs and UTMs for the lead
+ var q=new URLSearchParams(location.search), keep=['gclid','gbraid','wbraid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+ try{keep.forEach(function(k){if(q.get(k))sessionStorage.setItem('lp_'+k,q.get(k))})}catch(e){}
+ if(q.get('h')&&Object.prototype.hasOwnProperty.call(H1,q.get('h'))){document.getElementById('h1').textContent=H1[q.get('h')]}
+
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){dataLayer.push(arguments);} window.gtag=gtag;
+ var loaded=false;
+ function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+ function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+ function load(){
+  if(loaded)return; loaded=true;
+  gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+  var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+AW; document.head.appendChild(s);
+  gtag('js',new Date()); gtag('config',AW,{allow_enhanced_conversions:true}); gtag('config',GA4);
+ }
+ var box=document.getElementById('cookie');
+ var c=get();
+ if(c==='yes'){load()} else if(c!=='no'){box.style.display='block'}
+ document.getElementById('c-yes').onclick=function(){set('yes');box.style.display='none';load()};
+ document.getElementById('c-no').onclick=function(){set('no');box.style.display='none'};
+ document.getElementById('cookie-settings').onclick=function(e){e.preventDefault();box.style.display='block'};
+
+ [].forEach.call(document.querySelectorAll('a.tel'),function(a){a.addEventListener('click',function(){
+  if(loaded){gtag('event','conversion',{send_to:PHONE});gtag('event','contact_phone_click',{send_to:GA4})}
+ })});
+ [].forEach.call(document.querySelectorAll('a[href*="wa.me"]'),function(a){a.addEventListener('click',function(){
+  if(loaded){gtag('event','whatsapp_click',{send_to:GA4})}
+ })});
+ [].forEach.call(document.querySelectorAll('a[href^="mailto:"]'),function(a){a.addEventListener('click',function(){
+  if(loaded){gtag('event','contact_email_click',{send_to:GA4})}
+ })});
+
+ var f=document.getElementById('lead'), msg=document.getElementById('form-msg');
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  msg.className='form-msg'; msg.textContent='';
+  if(f.website.value){return}                 // honeypot
+  if(Date.now()-t0<3000){return}              // bots submit instantly
+  var name=f.name.value.trim(), phone=f.phone.value.trim(), email=f.email.value.trim();
+  if(!name||phone.replace(/\D/g,'').length<6){msg.className='form-msg err';msg.textContent=MSG_REQ;return}
+  var data=new URLSearchParams(new FormData(f));
+  data.delete('website');
+  data.append('page',location.href.split('#')[0].split('?')[0]);
+  try{keep.forEach(function(k){var v=sessionStorage.getItem('lp_'+k); if(v)data.append(k,v)})}catch(e){}
+  var btn=f.querySelector('button[type=submit]'), label=btn.textContent; btn.disabled=true; btn.textContent=SENDING;
+  // no-cors resolves even if the webhook fails: monitor the scenario's error log
+  fetch(HOOK,{method:'POST',mode:'no-cors',body:data}).then(function(){
+   if(loaded){
+    gtag('set','user_data',{email:email||undefined,phone_number:e164(phone)});
+    gtag('event','conversion',{send_to:LEAD});
+    gtag('event','generate_lead',{send_to:GA4,form_id:'lp_lead'});
+   }
+   f.reset(); btn.textContent=SENT;
+   msg.className='form-msg ok'; msg.textContent=MSG_OK;
+  }).catch(function(){
+   btn.disabled=false; btn.textContent=label;
+   msg.className='form-msg err'; msg.textContent=MSG_ERR;
+  });
+ });
+})();
+</script>
+</body>
+</html>
