@@ -118,7 +118,9 @@ def main():
     check("generate_lead" in js, "generate_lead event wired", "generate_lead not in page script")
     check(re.search(r"send_to:\s*LEAD|send_to:'AW-", js), "Ads lead conversion wired", "Ads lead conversion not wired")
     check("user_data" in js, "enhanced conversions user_data set", "no user_data for enhanced conversions", "WARN")
-    check("gclid" in js, "click ID captured for the lead", "gclid not captured for the lead log", "WARN")
+    url_with_query = "location.href" in js and "split('?')" not in js
+    check("gclid" in js or url_with_query, "click ID captured for the lead (field or full page URL)",
+          "gclid not captured for the lead log", "WARN")
 
     # --- house style: no full stop at the end of headings and short lines
     dotted = [s for tag in ("h1", "h2", "h3", "summary", "button", "label")
