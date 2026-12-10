@@ -4,8 +4,8 @@
 
 | Option | Cost | Good for | Watch out |
 |---|---|---|---|
-| **Cloudflare Pages** (Git or direct upload) | Free tier | Production landing pages | Commercial use is fine on the free tier; certificates issue automatically |
-| **Netlify** | Free tier | Same, plus built-in form handling | Free bandwidth cap (≈100 GB/month) is far above a local page's needs |
+| **Cloudflare Pages** (Git or direct upload) | Free tier | Production landing pages | Unlimited bandwidth on the free tier, certificates issue automatically. An apex domain needs the domain's nameservers moved to Cloudflare; keep the old host live until the switch has propagated, so there is no downtime |
+| **Netlify** | Free tier | Same, plus built-in form handling | Free plan is credit-based (300 credits/month, a production deploy costs 15); when credits run out the project is paused until the next cycle. Risky for a page that receives paid traffic |
 | **GitHub Pages** | Free with public repos | Prototypes and previews | GitHub's terms say Pages is not meant to host a site that runs an online business or is aimed at commercial transactions. Fine for a demo; move paid traffic to Cloudflare Pages or Netlify |
 | Path or subdomain on the client's site | — | When the client's host allows static uploads | You depend on their access and their consent banner |
 

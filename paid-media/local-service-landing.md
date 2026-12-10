@@ -38,7 +38,8 @@ visit, and it is tested against the old destination under a stop rule agreed bef
   business actually keeps, regulations with the date they apply from. The page also says what the
   business doesn't do, which filters out calls that waste the owner's time.
 - GitHub Pages is fine for a preview, but GitHub's terms exclude sites run for commercial
-  purposes. Paid traffic goes to Cloudflare Pages or Netlify, both free and both allow it.
+  purposes. Paid traffic goes to Cloudflare Pages: free, unlimited bandwidth. Netlify's free plan
+  pauses a project when its monthly credits run out, which is a bad surprise for a page with live ads.
 - When ads move to a new domain, copy the ad group with only the new ads and pause the original.
   Paused ads pointing to the old domain got the new ones disapproved.
 
