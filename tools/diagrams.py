@@ -5,7 +5,7 @@ Each diagram = columns of nodes, left to right, plus edges.
 Node kinds set the colour: src, step, ai, out, human, note.
 SVGs carry their own light/dark styles, so they read on GitHub in both themes.
 """
-import html, os, sys
+import html, math, os, sys
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "diagrams"
 os.makedirs(OUT, exist_ok=True)
@@ -277,6 +277,16 @@ D["skill-upkeep"] = ("Skills that maintain themselves", [
 ], [("w", "f"), ("f", "q"), ("q", "e"), ("e", "p"), ("p", "w")],
     "One owner per rule: it goes into the skill that does that job, not the nearest similar one.")
 
+D["skill-bodyguards-loop"] = ("How a skill edit gets out", [
+    [("u", "human", "Correction in a session"), ("au", "ai", "Audit|8 criteria, read-only")],
+    [("up", "ai", "Upkeep|one rule, same day"), ("re", "ai", "Refine|repairs, keeps the rules")],
+    [("t", "step", "Trigger test"), ("r", "step", "Regression test"), ("s", "step", "Secret guard")],
+    [("y", "human", "User saves it")],
+    [("o", "out", "Next session|reads the new version")],
+], [("u", "up"), ("au", "re"), ("up", "t"), ("up", "r"), ("up", "s"), ("re", "t"), ("re", "r"), ("re", "s"),
+    ("t", "y"), ("r", "y"), ("s", "y"), ("y", "o")],
+    "A failed check sends the edit back. Critic guards the output, economy the price, retirement the size of the library.")
+
 D["make-patterns"] = ("Make.com scheduling and cost patterns", [
     [("s", "step", "Fixed-time windows|interval + 1-minute restrict|windows per day")],
     [("c", "step", "Cost model first|ops = fixed + per item|sets the schedule")],
@@ -324,6 +334,40 @@ D["local-service-landing"] = ("Landing page for a local service, without the cli
 ], [("b", "m"), ("m", "p"), ("p", "t"), ("t", "q"), ("q", "g"), ("g", "d")],
     "Small accounts never reach significance on conversion rate, so the test is a pre-registered decision rule.")
 
+def render_ring(name, title, outer, inner, caption):
+    """Nine guards on an ellipse, exchangeable skills in the middle."""
+    w, h, cx, cy, rx, ry, bw, bh = 960, 600, 480, 312, 372, 208, 178, 56
+    out = [f'<ellipse class="e" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" stroke-dasharray="5 5"/>']
+    for i, (label, sub) in enumerate(outer):
+        a = math.radians(-90 + i * 360 / len(outer))
+        x, y = cx + rx * math.cos(a) - bw / 2, cy + ry * math.sin(a) - bh / 2
+        out.append(f'<rect class="out" x="{x:.1f}" y="{y:.1f}" width="{bw}" height="{bh}" rx="8"/>')
+        out.append(f'<text class="t" text-anchor="middle" x="{x + bw / 2:.1f}" y="{y + 24:.1f}">{html.escape(label)}</text>')
+        out.append(f'<text class="s" text-anchor="middle" x="{x + bw / 2:.1f}" y="{y + 43:.1f}">{html.escape(sub)}</text>')
+    iw, ih, gap = 124, 40, 12
+    x0, y0 = cx - (3 * iw + 2 * gap) / 2, cy - (3 * ih + 2 * gap) / 2 + 12
+    out.append(f'<text class="t" text-anchor="middle" x="{cx}" y="{y0 - 16:.1f}">Your skills, any topic</text>')
+    for i, label in enumerate(inner):
+        x, y = x0 + (i % 3) * (iw + gap), y0 + (i // 3) * (ih + gap)
+        kind = "note" if label.endswith("…") else "step"
+        out.append(f'<rect class="{kind}" x="{x:.1f}" y="{y:.1f}" width="{iw}" height="{ih}" rx="6"/>')
+        out.append(f'<text class="l" text-anchor="middle" x="{x + iw / 2:.1f}" y="{y + 25:.1f}">{html.escape(label)}</text>')
+    out.append(f'<text class="s" x="{MARGIN_X}" y="{h - 14}">{html.escape(caption)}</text>')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
+           f'aria-label="{html.escape(title)}"><title>{html.escape(title)}</title><style>{CSS}</style>'
+           f'<rect class="bg" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>'
+           f'<text class="t" x="{MARGIN_X}" y="36">{html.escape(title)}</text>' + "".join(out) + "</svg>")
+    with open(os.path.join(OUT, name + ".svg"), "w") as f:
+        f.write(svg)
+
+
 for k, (title, cols, edges, *cap) in D.items():
     render(k, title, cols, edges, cap[0] if cap else "")
-print(f"{len(D)} diagrams → {OUT}")
+render_ring("skill-bodyguards", "Skill bodyguards", [
+    ("Upkeep", "saves what we learned"), ("Audit", "finds the errors"), ("Refine", "fixes them"),
+    ("Critic", "sends drafts back"), ("Trigger test", "right skill wakes up"),
+    ("Regression test", "same task, before/after"), ("Economy", "looks for a cheaper way"),
+    ("Secret guard", "stops passwords"), ("Retirement", "archives the unused"),
+], ["ads", "reporting", "hiring", "support", "taxes", "travel", "legal", "recipes", "your topic…"],
+    "Swap the middle. The nine around it stay the same.")
+print(f"{len(D) + 1} diagrams → {OUT}")

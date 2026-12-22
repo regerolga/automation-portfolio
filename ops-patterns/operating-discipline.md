@@ -18,6 +18,8 @@ How the automations in this repo are kept running by one person.
 
 Claude skills hold the rules for each recurring job. When a session turns up something durable, such as a tool limit, a workaround or a mistake in an existing rule, the skill that owns that job is edited in the same session. Skills stay current without a separate documentation sprint.
 
+Upkeep is one of nine. The full set is in [Skill bodyguards](skill-bodyguards.md).
+
 ## Files
 
 - [`skills/make-patterns`](skills/make-patterns/SKILL.md): Make.com engineering patterns: scheduling windows, cost formulas, Sheets API quirks, error routes

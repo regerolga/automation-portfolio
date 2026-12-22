@@ -6,6 +6,8 @@ This repo collects the patterns that held up in real use. They run on Make.com, 
 
 Everything was built for an employer or clients, so company names, account data and business numbers are left out. Blueprints and skills are sanitized copies: keys, account IDs, sheet IDs and client names are replaced with placeholders, so they import and read as working templates. The two Apps Script templates are the exception: written from scratch, they run on synthetic data and come with tests.
 
+**New:** [Skill bodyguards](ops-patterns/skill-bodyguards.md), nine Claude skills to add once you have more than 10 of your own.
+
 ## Cases
 
 | Area | Case | What it shows |
@@ -30,7 +32,21 @@ Everything was built for an employer or clients, so company names, account data 
 | | [Competitor hiring monitor](market-intel/competitor-hiring-monitor.md) | Competitors' new marketing roles from public job boards |
 | | [Demand index for marketing roles](market-intel/role-demand-index.md) | A weekly count of open roles from a public job API |
 | | [Competitive one-pager](market-intel/competitive-one-pager.md) | A domain and its competitors on one page of charts, in hours |
-| **How I work** | [Operating discipline](ops-patterns/operating-discipline.md) | Registry, cost model, targeted writes, secret scan, self-maintaining skills |
+| **How I work** | [Skill bodyguards](ops-patterns/skill-bodyguards.md) | Nine skills that protect all the others, for any topic: upkeep, audit, repair, tests, secrets, cost |
+| | [Operating discipline](ops-patterns/operating-discipline.md) | Registry, cost model, targeted writes, secret scan |
+
+## How the repo is organised
+
+One folder per function. Inside each one:
+
+```
+<area>/<case>.md               what it does, with a diagram. Start here
+<area>/skills/<name>/SKILL.md  Claude skills
+<area>/make/*.blueprint.json   Make.com scenarios
+<area>/<case>-template/        code with tests
+```
+
+`assets/` holds the pictures, `tools/` the diagram generator and the secret scan.
 
 ## How to use the files
 

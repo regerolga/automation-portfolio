@@ -31,6 +31,10 @@ Don't edit a skill for:
 
 - one-off facts, statuses, dates, the content of specific emails (memory and working sheets);
 - your own reasoning and hypotheses that the user hasn't confirmed;
+- your own caution. "Better not send this" is a choice for one situation. Written into a skill it
+  becomes a fact that every later session obeys. Case: an agent saved "emails: draft only, never
+  send" although sending worked, and the user lost a few hours to it. A limit goes in only after a
+  real attempt failed, with the error message;
 - restating something already written, in other words.
 
 ## 2. Where it goes
@@ -70,6 +74,8 @@ In many environments skills are mounted read-only, so they can't be edited in pl
    when the skill loads ("Base directory for this skill: ...").
 2. Make a targeted edit. Don't rewrite the whole file.
 3. Check: print the changed sections and make sure nothing next to them was touched.
+   If they are installed, run `skill-secret-guard` on the copy, `skill-trigger-test` when the
+   description changed, and `skill-regression-test` when the skill has control tasks.
 4. Package: `zip -r <name>.skill <name>` (the folder inside the archive, SKILL.md inside it),
    plus a standalone SKILL.md for reading.
 5. Hand both files back with the environment's file delivery tool.
@@ -125,6 +131,7 @@ done (a status in a sheet, for example), say that too.
 ## 8. Checklist
 
 - [ ] Is this a rule, not a one-off fact?
+- [ ] If it says something is impossible: did a real attempt fail?
 - [ ] Owner chosen by subject, not by the open file?
 - [ ] Action, reason and case are all there?
 - [ ] Checked for a similar existing item, and if there is one, rewritten instead of duplicated?
