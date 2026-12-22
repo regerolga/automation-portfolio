@@ -4,6 +4,8 @@
 
 Nine Claude skills that do no work of their own. They protect the other skills. Whatever is in the middle (ads, taxes, recipes), the same nine go around it.
 
+**Slides:** [skill-bodyguards-slides.pdf](skill-bodyguards-slides.pdf) (10 pages)
+
 **When you need them:** from about 10 skills on. With three you still remember what is in each one. With 70 I didn't.
 
 ## Why
