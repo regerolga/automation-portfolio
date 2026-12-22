@@ -60,7 +60,7 @@ Then make them yours: put your own mistakes into the task table of the regressio
 
 Upkeep, audit, refine, critic and economy have been in use on my own library. Trigger test, regression test, secret guard and retirement are new. First runs on 22 December 2026:
 
-- **Trigger test:** 18 of 20 real phrases woke the right skill. Both misses came from a name missing in the description. The first fix repaired both and broke a third phrase, which is why the test runs again after every fix.
+- **Trigger test:** 18 of 20 real phrases woke the right skill. Both misses came from a name missing in the description. The first fix repaired both and broke a third phrase, which is why the test runs again after every fix. Third run: 20 of 20.
 - **Regression test:** 12 tasks on six skills. The two "send this email" tasks failed on the old text and passed on the new one. The other ten were right.
 - **Secret guard:** run on the whole library.
 - **Retirement:** 73 skills checked, 8 proposed for removal. It could only see one week of usage, so finished projects decided, not silence.
