@@ -1,12 +1,12 @@
 ---
 name: human-text-check
-description: "Check any text written on the user's behalf (posts, emails, messages, cover letters, CV lines, READMEs, bios) for AI-sounding patterns and rewrite it before delivering. Also use when the user pastes their own text and asks whether it sounds like AI."
+description: "Check any text written on the user's behalf (posts, emails, messages, LinkedIn comments, READMEs, bios) for AI-sounding patterns and rewrite it before delivering. Also use when the user pastes their own text and asks whether it sounds like AI."
 ---
 
 # Human text check
 
 Applies to every text the user will publish or send under their own name: LinkedIn posts,
-emails, messages, cover letters, CV bullets, GitHub READMEs, bios, comments. Works for
+emails, messages, GitHub READMEs, bios, comments. Works for
 English, Russian and German text.
 
 Also applies when the user pastes their own text and asks "does this sound like AI?" or
@@ -19,7 +19,7 @@ meant. Not text that was polished until it had no fingerprints.
 
 1. Draft the text as usual (with whatever writing skill fits the task).
 2. Run the checklist below on the draft. Every hit gets rewritten, not just softened.
-3. Re-read the result once more as a sceptical reader (for example a recruiter who has seen
+3. Re-read the result once more as a sceptical reader (for example an editor who has seen
    500 ChatGPT posts this month). If a sentence could appear in any of them, rewrite or cut it.
 4. Deliver the final text. Under it, one short line on what was removed (e.g. "removed:
    question hook, triplets, closing moral"). No long report unless asked.

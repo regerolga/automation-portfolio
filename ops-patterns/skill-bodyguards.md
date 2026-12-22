@@ -17,7 +17,7 @@ An audit of the whole library (70 skills, December 2026) showed more:
 - 38 were longer than 15 KB, so the agent could miss a rule near the end
 - 8 called tools by names that no longer exist
 - 2 never said when to use them
-- bank details were sitting in there in plain text
+- some held private data that never belongs in a skill
 
 ## The nine
 
@@ -30,7 +30,7 @@ An audit of the whole library (70 skills, December 2026) showed more:
 | | [Trigger test](skills/skill-trigger-test/SKILL.md) | Real phrases: does the right skill wake up? | after a description changes |
 | | [Regression test](skills/skill-regression-test/SKILL.md) | The same task before and after an edit | before an edit is saved |
 | **Is it safe and worth it?** | [Economy](skills/economy-check/SKILL.md) | Looks for a cheaper way to the same result | before a big task |
-| | [Secret guard](skills/skill-secret-guard/SKILL.md) | Stops passwords, keys and bank details | before saving or publishing |
+| | [Secret guard](skills/skill-secret-guard/SKILL.md) | Stops passwords, keys and private data | before saving or publishing |
 | | [Retirement](skills/skill-retirement/SKILL.md) | Proposes what to archive | once a month |
 
 ## How they work together
@@ -58,6 +58,11 @@ Then make them yours: put your own mistakes into the task table of the regressio
 
 ## Status
 
-Upkeep, audit, refine, critic and economy have been in use on my own library. Trigger test, regression test, secret guard and retirement are new (22 December 2026). The secret guard script has been run on the whole library, the other three haven't had a full run yet.
+Upkeep, audit, refine, critic and economy have been in use on my own library. Trigger test, regression test, secret guard and retirement are new. First runs on 22 December 2026:
+
+- **Trigger test:** 18 of 20 real phrases woke the right skill. Both misses came from a name missing in the description. The first fix repaired both and broke a third phrase, which is why the test runs again after every fix.
+- **Regression test:** 12 tasks on six skills. The two "send this email" tasks failed on the old text and passed on the new one. The other ten were right.
+- **Secret guard:** run on the whole library.
+- **Retirement:** 73 skills checked, 8 proposed for removal. It could only see one week of usage, so finished projects decided, not silence.
 
 These are generic English versions of my private skills. Personal rules, names and account data are left out.

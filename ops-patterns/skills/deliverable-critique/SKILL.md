@@ -10,8 +10,8 @@ subject decides the content, this one runs the check.
 
 ## The loop
 
-1. **Choose the critics.** Who will really read it? The hiring manager and the data person, the client
-   and the client's boss. At least two per round. "An expert" isn't a reader.
+1. **Choose the critics.** Who will really read it? The client and the client's boss, the
+   head of sales and the analyst. At least two per round. "An expert" isn't a reader.
 2. **Critique round.** Go through the checklist and give every finding a weight:
    - **significant:** changes the conclusion, the recommendation or the structure; a factual error; a
      claim without support; a hole the reader will notice first;

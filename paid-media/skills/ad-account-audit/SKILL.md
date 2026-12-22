@@ -41,8 +41,8 @@ Don't start step 2 without access.
 - Document language(s). Several languages means one document per language with identical
   structure. Write each like a native speaker, not as a literal translation.
 - Market / country (drives the ad library, transparency center and SERP checks).
-- What is known beyond the website: correspondence, channels, budget. For an interview case,
-  the job description and what was discussed.
+- What is known beyond the website: correspondence, channels, budget. For a pitch,
+  the brief and what was discussed.
 
 Don't infer targeting from where you happened to see an ad. A screenshot is a creative
 example, not a fact about geo targeting.
@@ -78,8 +78,8 @@ Byline: date and author. Sections:
    numbers in [brackets] from the client's unit economics. One line about the weekly rhythm
    (dashboard plus decision log).
 7. **For a client: "What we need for step 2"** as a checklist (`- [ ]`): access, 2-3 months of
-   funnel data, unit economics, budget. **For an interview case: "Questions for the next
-   round"**, five questions that grow out of the findings.
+   funnel data, unit economics, budget. **For a pitch: "Questions for the next
+   call"**, five questions that grow out of the findings.
 8. **Sources.** What was checked and when, and what was not checked.
 
 Optional, only if it produces a finding: landing page / funnel teardown (Step | Now | What

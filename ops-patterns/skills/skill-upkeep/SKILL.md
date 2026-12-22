@@ -53,8 +53,8 @@ For the mechanics of writing and packaging skills, see `skill-creator`.
 
 Bad: "remember to check the dates."
 Good: "After processing the inbox, go through rows with a 'sent' status and an empty date
-column. When the application went through a portal there is no email in Sent; take the date
-from the portal confirmation."
+column. When the request went through a web form there is no email in Sent; take the date
+from the form confirmation."
 
 Every rule has three parts:
 

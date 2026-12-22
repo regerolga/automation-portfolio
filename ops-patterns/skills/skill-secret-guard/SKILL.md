@@ -7,7 +7,7 @@ description: Checks skills for passwords, API keys, bank details, card and docum
 
 A skill is read in every session, copied, shared and published. A secret inside travels with it.
 
-*Case:* an audit of one library found full bank details in plain text in three skills.
+*Case:* an audit of one library found private account data in plain text in three skills.
 
 ## When to run
 
