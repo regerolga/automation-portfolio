@@ -27,8 +27,12 @@ Keep one filled-in copy of this table per brand in the project notes and verify 
 | Tracked competitors | list, date of last revision |
 | Out of scope by decision | legacy domains, product lines or prompt themes deliberately excluded |
 
-The Ahrefs connector is **read-only**. Prompts, competitors and sources are set in the UI.
-Produce paste-ready blocks; never claim to have configured anything.
+**The connector can write.** Since late 2026 it can create and update reports and prompts
+(`management-brand-radar-reports-create` / `-update`, `management-brand-radar-prompts-create` /
+`-update` / `-delete`). Prompts cost checks every day and a changed set breaks the trend line, so
+show the exact prompts, competitors, sources and the monthly cost first and write only after a
+clear yes. Then read the report back. If your connector has no such tools, deliver paste-ready
+blocks for the UI. Read each tool's schema with `doc` before the first call.
 
 ## Always start with the retrospective baseline
 
@@ -52,7 +56,7 @@ Run it for the brand and each main competitor, then look past the totals:
 
 ## Configuring Brand Radar, and verifying it actually collects
 
-Order matters. Each step is verifiable through the read-only connector, so verify rather
+Order matters. Each step can be read back through the connector, so verify rather
 than assume.
 
 1. **Report exists.** `management-brand-radar-reports`: confirm the report id is present and the market is right.
@@ -60,7 +64,7 @@ than assume.
 3. **Sources are set** per the source table below. A source that is off collects nothing retrospectively; turning it on later starts its series from that day.
 4. **Competitors are filled**, with the field rule below respected. Before the brand has citations of its own, competitors are the only thing that makes the report non-empty.
 5. **Wait for a collection cycle.** Ahrefs polls models on a schedule, not when a prompt is saved. Roughly 24 hours at daily frequency.
-6. **Then read.** `brand-radar-ai-responses` returning rows is the proof that the pipeline works end to end.
+6. **Then read.** `brand-radar-ai-responses-entities` returning rows is the proof that the pipeline works end to end.
 
 **Field rule in the report settings.** The left field is the brand string matched in answer
 text; the right field is the URL pattern matched for citations. Entering a competitor on the
@@ -128,15 +132,15 @@ entirely; a trend needs continuity more than frequency.
 
 Once a cycle has run:
 
-- `brand-radar-sov-overview` / `-history`: share of voice against the competitor set.
-- `brand-radar-mentions-overview` / `-history`: how often the brand is named in answers.
-- `brand-radar-impressions-overview` / `-history`: volume and reach behind those mentions.
-- `brand-radar-cited-domains`: **the outreach target list.** The domains models cite when answering your prompts.
-- `brand-radar-cited-pages`: page-level version of the same; this is what an outreach email actually points at.
-- `brand-radar-citations-overview` / `-history`: citation counts over time, the metric that moves first.
-- `brand-radar-ai-responses`: the actual questions and answers, for reading how the brand is described when it does appear.
+- `brand-radar-sov-overview-entities` / `brand-radar-sov-history-entities`: share of voice against the competitor set.
+- `brand-radar-mentions-overview-entities` / `brand-radar-mentions-history-entities`: how often the brand is named in answers.
+- `brand-radar-impressions-overview-entities` / `brand-radar-impressions-history-entities`: volume and reach behind those mentions.
+- `brand-radar-cited-domains-entities`: **the outreach target list.** The domains models cite when answering your prompts.
+- `brand-radar-cited-pages-entities`: page-level version of the same; this is what an outreach email actually points at.
+- `brand-radar-citations-overview-entities` / `brand-radar-citations-history-entities`: citation counts over time, the metric that moves first.
+- `brand-radar-ai-responses-entities`: the actual questions and answers, for reading how the brand is described when it does appear.
 
-Prefer the `*-entities` variants where they exist; the inputs are more descriptive.
+The older names without `-entities` may be missing from your connector.
 
 **Gotcha:** these endpoints reject `prompts=custom` without a `report_id`, and can fail
 outright before a report has collected anything. If a call errors on a freshly created
@@ -213,7 +217,7 @@ series. Name the first complete month rather than implying history exists.
 
 ## Don't
 
-- Don't claim anything was configured. The connector is read-only; deliver paste-ready blocks and verify afterwards.
+- Don't create, change or delete prompts or reports without a clear yes, and don't claim anything was configured before you have read it back.
 - Don't report an empty report as low visibility before walking the five diagnostic checks.
 - Don't compare any metric across a prompt-set or competitor-set revision without the caveat.
 - Don't lead a report with share of voice while it sits below 1%. Lead with citations and distinct cited pages.

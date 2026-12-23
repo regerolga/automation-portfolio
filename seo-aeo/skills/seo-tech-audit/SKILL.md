@@ -17,7 +17,7 @@ it unfiltered burns the team's trust in every audit you hand them afterwards.
 
 - Ask which site / project. Get the `project_id` from `site-audit-projects`. Never assume.
   Note the crawl `target_mode` (`domain` vs `subdomains`); it changes how you read every number.
-- The Ahrefs MCP connector is **read-only**. There are no write endpoints for Site Audit.
+- **Site Audit is read-only** in the Ahrefs MCP connector. There are no write endpoints for it.
   Never say you will change a setting or re-run a crawl. Produce paste-ready output and say
   plainly that the change happens in the Ahrefs UI.
 - Ask **where the ticket goes**: the tracker may be Notion, Google Sheets or Jira. Do not
@@ -235,6 +235,6 @@ dropping it.
 - Don't sort by Ahrefs severity. Sort by cost to the business.
 - Don't invent `gid`s, ticket numbers or owners. Leave the owner blank.
 - Don't write to a tracker before confirming with the user which tracker and where exactly.
-- Don't promise to change a setting in Ahrefs. The connector is read-only.
+- Don't promise to change a Site Audit setting. That part of the connector is read-only.
 - Don't trust a successful Notion API response on a multi-op update without re-fetching.
 - Don't quote a number without the crawl date and time.

@@ -13,12 +13,18 @@ The main point, and the reason this skill exists: **in Make, failure almost neve
 an error.** A run returns `SUCCESS`, the execution detail returns only a status, and nothing
 was written. So every section ends with how to check the result against the target.
 
+**Tool names** are those of the Make connector as of December 2026 (`scenario_get`,
+`scenario_patch`, `module_spec`). Earlier versions used `scenarios_get`, `scenarios_update`,
+`app-module_get`. If a name here doesn't exist in your session, list the tools and take the
+closest one. Many traps below were found on the earlier version and belong to Make itself, not
+to the connector.
+
 ## 1. Before touching a module: read its spec
 
-- **Call `app-module_get` (format `json`) first, then look at blueprints.** It returns the
-  exact mapper field names. That is more reliable than copying from a neighbouring scenario.
-  If the call is refused for missing org-level view rights, ask for the right; until then a
-  working scenario's blueprint (`scenarios_get`) is the fallback.
+- **Call `module_spec` first (`schemas: true` when you are about to write), then look at
+  existing scenarios.** It returns the exact field names. That is more reliable than copying
+  from a neighbouring scenario. Module names come from `app_find`. If the spec isn't available,
+  a working scenario (`scenario_get`, `scenario_module_get`) is the fallback.
 - **The connection parameter name depends on the app.** Most Google apps, Gmail and Telegram
   keep the connection in `parameters.__IMTCONN__`. **`google-drive` calls it
   `parameters.account`.** With the wrong name the module fails with
@@ -34,36 +40,40 @@ was written. So every section ends with how to check the result against the targ
 
 ## 2. Scenario lifecycle
 
-The order is always: **`scenarios_activate` → `scenarios_run` → check the result →
-`scenarios_deactivate`** (for one-off and on-demand scenarios).
+The order is always: **`scenario_activate` → `scenario_run` → check the result →
+`scenario_deactivate`** (for one-off and on-demand scenarios).
 
 - An inactive scenario won't run ("Scenario is not activated"). New scenarios are created
   inactive.
 - The same scenario can't run twice at once ("Scenario is already being executed"). Activation
-  of a scheduled scenario can itself trigger a run, so `scenarios_run` right after
-  `scenarios_activate` often returns this. Wait and read `executions_list`; don't retry.
-- **A 502 from the transport in response to `scenarios_run` doesn't mean the run didn't
-  happen.** It usually already started. Check `executions_list` instead of running again, or
+  of a scheduled scenario can itself trigger a run, so `scenario_run` right after
+  `scenario_activate` often returns this. Wait and read `scenario_execution_list`; don't retry.
+- **A 502 from the transport in response to `scenario_run` doesn't mean the run didn't
+  happen.** It usually already started. Check `scenario_execution_list` instead of running again, or
   you get a double insert.
-- **`scenarios_update` replaces the whole blueprint, no merge.** `scenarios_get` first, edit
-  that JSON, send the full result back. Otherwise modules disappear.
-- **`scenarios_update` deactivates the scenario.** Re-activate after every blueprint edit if it
-  is meant to stay scheduled.
-- **Change schedules in a separate call** with the `scheduling` parameter, not inside the
-  blueprint edit.
+- **Edit with `scenario_patch`, operation by operation.** It needs the `lastEdit` value from a
+  fresh `scenario_get` and refuses the edit if someone changed the scenario in between. Either
+  every operation is saved or none is, and modules you don't mention stay untouched.
+- **`module_config_set` replaces a whole domain** (`parameters`, `mapper`). Read the current one
+  with `scenario_module_get` and send it back complete, or the fields you left out are gone.
+- **Check after every edit that the scenario is still active** if it is meant to stay
+  scheduled. The earlier update call switched it off silently.
+- **Change the schedule with its own operation**, `scheduling_set`.
 - **Deactivate one-off scenarios after a successful run.** A second run inserts the row again;
   this is the most common source of duplicates.
 - **Reuse one-off scenarios instead of multiplying them.** A "scratch" scenario holds the
-  content of its last task in the mapper; a new task is a `scenarios_update` with a new body
-  **and a new scenario name**, otherwise the list shows a stale name and nobody knows what's
+  content of its last task in the mapper; a new task is a `scenario_patch` with a new body
+  **and a new scenario name** (`name_set`), otherwise the list shows a stale name and nobody knows what's
   inside.
-- **Blueprint name: max 120 characters**, or validation rejects the update.
+- **Scenario name: max 120 characters**, or validation rejects the update.
 
-### Blueprint size limit
+### Long calls get cut off
 
-**`scenarios_update` from a chat agent gets cut off at roughly 17,000 characters.** The call
-arrives truncated and is rejected as invalid JSON. The symptom misleads: it looks like a
-syntax error in the body, not a length limit. Two fixes:
+**A call from a chat agent was cut off at roughly 17,000 characters.** It arrives truncated and
+is rejected as invalid JSON. The symptom misleads: it looks like a syntax error in the body, not
+a length limit. Patching single modules mostly avoids it; creating a large scenario in one call
+can still hit it. Create the trigger and the first modules, then add the rest in patches. If one
+module alone is too long:
 
 - shrink the blueprint by collapsing dozens of similar filter conditions into one `replace`
   chain with a marker (section 7);
@@ -76,10 +86,10 @@ filter tweaks can ship in one blueprint because the effect is visible in operati
 
 ## 3. Scheduling
 
-- **"Once a day at a fixed time" = `type: indefinitely`, `interval: 900` plus a one-minute
-  `restrict` window** (e.g. `06:00-06:01`, days 0-6). An interval without `restrict` runs
-  around the clock, and the interval is anchored to the moment the scenario was last saved,
-  not to a clock time.
+- **"Once a day at a fixed time" = `{"type": "daily", "time": "06:00"}`.** An interval
+  (`type: indefinitely`) runs around the clock and is anchored to the moment the scenario was
+  last saved, not to a clock time. Older scenarios may use an interval of 900 plus a one-minute
+  `restrict` window for the same purpose; that is not a mistake.
 - Make schedules run in the organisation's local time zone. If a downstream job is scheduled
   elsewhere (a cron task, an agent routine), pin that one to the same named time zone, or the
   two drift apart at the daylight-saving switch.
@@ -91,12 +101,12 @@ filter tweaks can ship in one blueprint because the effect is visible in operati
 
 ## 4. Operations budget
 
-Check before extending any loop: `organizations_get` → `license.operations` (limit),
+Check before extending any loop: `organization_get` → `license.operations` (limit),
 `operations` (used), `nextReset`, `autoPurchasingActivated`. With auto-purchase on, overruns
 don't stop scenarios; they get billed silently.
 
 **Write the operations formula for every looping scenario.** The flow shape is fixed, so the
-count in `executions_list` is the best diagnostic you have. For a typical "list of sources →
+count in `scenario_execution_list` is the best diagnostic you have. For a typical "list of sources →
 HTTP → iterate results → dedup → write" scenario:
 
 ```
@@ -112,7 +122,7 @@ ops = 1          (feeder over the source list)
 | Exactly `1 + 2F` | the filter lets nothing through | the filter expression: on a syntax error Make returns literal text and `contain MARKER` is false |
 | Sharply above normal | the filter stopped cutting, or dedup isn't read | field name `exist`, filter placement |
 | Normal, no new rows | nothing new today | nothing |
-| `BundleValidationError` on the first bundle | a mapper parameter is empty or wrong | `validate_module_configuration` |
+| `BundleValidationError` on the first bundle | a mapper parameter is empty or wrong | `module_spec`, then `scenario_execution_module_get` for the real input |
 
 Record reference values for each scenario (an idle run count). R drifts by a few units day to
 day; that's normal. N can't be recovered exactly from the count; confirm in the target sheet.
@@ -255,9 +265,10 @@ simple run lock ("was today's run logged?").
   changes better than the URL.
 - A Data Store with `datastructureId: null` rejects an explicit `data: {}` in the mapper
   ("Unknown field 'data'"). Pass only `key` (and `overwrite`).
-- **`data-store-records_list` returns at most 100 records, with no offset or sort.** It can't
-  prove what the store holds beyond that. For probes, create a fresh store per pass
-  (`data-stores_create`); for proof of writes, read the target sheet.
+- **`data_store_record_list` returns 50 records per call, oldest first, with `offset` but no
+  filter or sort.** Call it once for `total`, then with `offset: total - 50` for the latest. For
+  probes, create a fresh store per pass (`data_store_create`); for proof of writes, read the
+  target sheet.
 
 ## 9. HTTP polling and probing unknown endpoints
 
@@ -266,7 +277,7 @@ Don't add endpoints on a guess: a dead one costs operations on every run, for mo
 Probe with a one-off three-module scenario: a feeder with `Name|url` → `http:ActionSendData`
 with `parseResponse: false` and an `Ignore` error handler → `datastore:AddRecord` with the key
 `{{name}} :: {{statusCode}} :: len{{length(data)}} :: {{substring(data; 0; 50)}}`. Read the
-results with `data-store-records_list`.
+results with `data_store_record_list`.
 
 - With `parseResponse: true` a 404 isn't an error, and `length()` of the parsed body works as
   a sentinel (a not-found body has a small fixed length per provider). That's indirect; a
@@ -286,20 +297,21 @@ results with `data-store-records_list`.
 
 ## 10. Chaining scenarios through a webhook
 
-A scenario can't call another scenario directly. The pattern:
+On-demand scenarios can declare inputs and outputs (`interface`) and start with
+`scenario-service:StartSubscenario`; look there first for a new build. The webhook pattern, which
+also works from outside Make:
 
-1. `hooks_create` with `typeName: "gateway-webhook"`; it returns a `url`.
-2. In the called scenario, the first module is `gateway:CustomWebHook` with
-   `parameters: {"hook": <hook id>, "maxResults": null}`, scheduling `{"type": "immediately"}`,
-   and the scenario **active**.
+1. Create the called scenario with `gateway:CustomWebHook` as the first module and an empty
+   config. The webhook is created with it and the URL is returned.
+2. Scheduling is `{"type": "immediately"}`, and the scenario must be **active**.
 3. In the caller, `http:ActionSendData` to that URL.
 
 - **Pass parameters as `qs`, not a JSON body built as a string.** Titles contain quotes,
   commas, dashes and slashes, and string-built JSON breaks. Make encodes `qs` itself.
 - The calling module needs `onerror: [{"module": "builtin:Ignore"}]`, or a failure in the
   receiver takes down the main scenario.
-- If the receiver is deactivated, incoming calls queue on the hook. Inspect and clear with
-  `hook-incomings_list` and `hook-incomings_delete`.
+- If the receiver is deactivated, incoming calls queue on the hook. Look at them with
+  `scenario_trigger_inspect` before you switch it back on, or old calls run all at once.
 - Webhook URLs are secrets: anyone with the URL can trigger the scenario. Keep them out of
   repos and skill files.
 
@@ -370,7 +382,7 @@ scenario's findings, also send them by email to a mailbox the agent reads.
 
 ## 13. Gmail from Make
 
-- **Check the app version first** (`app-modules_list` with `appVersion: 4`). The old Gmail app's
+- **Check the module version first** (`app_find` returns it; you want version 4). The old Gmail app's
   draft module needs a restricted-scope connection, and Make doesn't grant restricted scopes to
   consumer `@gmail.com` accounts. Hours can go into OAuth and IMAP workarounds when only the
   version was wrong.
@@ -410,10 +422,12 @@ characters, `threadId`, labels, message id. The agent then reads the sheet.
 
 ## 14. Why SUCCESS means nothing
 
-- `executions_get-detail` often returns only `{"status": "SUCCESS"}`, not module outputs.
+- `scenario_execution_get` gives the outcome, not what each module did. Use
+  `scenario_execution_inspect` for the list of modules that ran and
+  `scenario_execution_module_get` for one module's real input and output.
 - `makeAPICall` doesn't treat 404 as an error.
 - A module that receives no bundles doesn't run and doesn't complain.
-- A transport 502 on `scenarios_run` doesn't mean the run didn't happen.
+- A transport 502 on `scenario_run` doesn't mean the run didn't happen.
 
 The only reliable rule: **verify by reading the target** (the sheet via CSV export, the
 document, the mailbox via a reader). Operation count is a good indirect check: N modules = N
@@ -421,12 +435,12 @@ operations on a clean linear run; noticeably fewer means part of the flow didn't
 
 ## 15. Checklist before walking away
 
-- [ ] Module spec read with `app-module_get`; field names compared literally?
+- [ ] Module spec read with `module_spec`; field names compared literally?
 - [ ] Connection under the name the app expects (`account` for google-drive)?
-- [ ] Blueprint read in full before editing, not rebuilt from memory?
-- [ ] Scenario re-activated after `scenarios_update` (if scheduled), or deactivated after a one-off run?
-- [ ] Schedule uses a `restrict` window if it should run at a fixed time?
-- [ ] Operations formula written down and checked against `executions_list`?
+- [ ] Current state read with `scenario_get` before editing, not rebuilt from memory?
+- [ ] Scenario still active after `scenario_patch` (if scheduled), or deactivated after a one-off run?
+- [ ] A clock schedule (`daily`, `weekly`), not an interval, if it should run at a fixed time?
+- [ ] Operations formula written down and checked against `scenario_execution_list`?
 - [ ] Remaining operations checked before adding sources?
 - [ ] Sheet writes in place, no full-range clear?
 - [ ] No value starting with `+ = - @` under `USER_ENTERED`?

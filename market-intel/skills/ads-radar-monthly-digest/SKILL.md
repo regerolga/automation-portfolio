@@ -82,7 +82,7 @@ the trend behind several stories, said in one sentence each.
 - No source links in the post body. Links go to the first comment.
 - No client data, no account numbers, nothing from paid newsletters quoted beyond a short
   phrase.
-- Run the draft through an "does this sound like AI" check before handing it over: no
+- Run the draft through `human-text-check` before handing it over: no
   "game-changer", no "let's dive in", no triple adjectives, no emoji walls.
 
 ### 5. Self-check before handing over

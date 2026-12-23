@@ -70,18 +70,18 @@ Do NOT hand the user a TSV block to paste. Write the rows.
 **Data Store queue → Sheet (primary).** An on-demand Make scenario (`MAKE_QUEUE_SCENARIO_ID`):
 Data Store (`MAKE_DATA_STORE_ID`) → `google-sheets:addRow` (spreadsheet `CHANGELOG_SHEET_ID`,
 tab `CHANGELOG_TAB`) → delete record. Write one record per row over MCP with
-`data-store-records_create`, then run the scenario. No files, no polling, lands on the same turn.
+`data_store_record_create`, then run the scenario. No files, no polling, lands on the same turn.
 
 **Drive inbox → Sheet (fallback).** A Make scenario (`MAKE_DRIVE_SCENARIO_ID`) polls hourly:
 Drive folder → ParseJSON → `google-sheets:addRow` → trash the file. **Keep it deactivated
 normally**, because activating it fires a run immediately. If you activate it to flush a batch,
-deactivate it again when done. Note that `scenarios_run` right after `scenarios_activate`
+deactivate it again when done. Note that `scenario_run` right after `scenario_activate`
 returns "Scenario is already being executed" because activation itself triggered the run;
-wait and read `executions_list` instead of retrying.
+wait and read `scenario_execution_list` instead of retrying.
 
 1. Write ONE file per row into Drive folder `DRIVE_INBOX_FOLDER_ID` with `Google Drive: create_file`, `contentMimeType: "text/plain"`, conversion left ON (the file becomes a Google Doc; this is required, see traps).
 2. Content = a single flat JSON object, keys exactly: `date`, `platform`, `account`, `campaign`, `action`, `detail`, `reason`, `expected_effect`, `source`.
-3. It lands in the sheet within the hour. To land it immediately, call `Make: scenarios_run` on the scenario.
+3. It lands in the sheet within the hour. To land it immediately, call `Make: scenario_run` on the scenario.
 
 **Webhook (secondary).** A webhook scenario at `MAKE_WEBHOOK_URL`, same 9 keys as the JSON
 body. Instant, but unreachable from sandboxes with restricted outbound network. Use it only
@@ -94,8 +94,8 @@ from a client with open outbound access.
 - **`lastIndexOf` does not exist in Make.** `indexOf`, `substring`, `length`, `replace` do.
 - **`ParseJSON` needs a data structure**, or the scenario saves as `isinvalid` and downstream `{{2.field}}` mappings will not resolve. Create a data structure with the 9 fields.
 - **`google-drive:ActionTrashFile` takes `id`, not `fileId`.** With the wrong key the run still reports success and writes the row, but the file is never trashed and every later poll re-appends it. That is how duplicate rows appear.
-- **`scenarios_update` deactivates the scenario.** Re-run `scenarios_activate` after every blueprint edit.
-- **Never trust `status: SUCCESS`.** Check `executions_get` → `operations`: it must equal the number of modules. Then confirm the row by reading the sheet.
+- **Check that the scenario is still active after every edit** (`scenario_patch`). An earlier version of the connector switched it off silently; `scenario_activate` turns it back on.
+- **Never trust `status: SUCCESS`.** Check with `scenario_execution_inspect` that every module ran. Then confirm the row by reading the sheet.
 
 ### Fixing a single bad cell
 
