@@ -1,0 +1,133 @@
+{
+  "account": {
+    "cost": 44595,
+    "conversions": 864,
+    "cpa": 51.61,
+    "from": "2026-05-02",
+    "to": "2026-06-30",
+    "days": 60,
+    "campaigns": 7
+  },
+  "findings": [
+    {
+      "check": "conversion_gap",
+      "severity": "critical",
+      "subject": "social_retargeting",
+      "fact": "236 clicks and 0 conversions from 2026-06-11 to 2026-06-18 (8 days). At its usual rate about 8 were expected.",
+      "consequence": "Rule out broken tracking before judging this campaign. Bids learned from these days.",
+      "numbers": {
+        "days": 8,
+        "clicks": 236,
+        "expected": 8,
+        "start": "2026-06-11",
+        "end": "2026-06-18"
+      },
+      "id": "F1"
+    },
+    {
+      "check": "possible_double_count",
+      "severity": "critical",
+      "subject": "form_submit + thank_you_page",
+      "fact": "Two primary actions in the category 'lead' recorded 512 and 505.",
+      "consequence": "Probably one lead counted twice. Until this is settled, every cost per conversion here may be about half the real one.",
+      "numbers": {
+        "count_a": 512,
+        "count_b": 505
+      },
+      "id": "F2"
+    },
+    {
+      "check": "expensive_campaign",
+      "severity": "high",
+      "subject": "search_generic_uk",
+      "fact": "Cost per conversion is 424.11, 8.2 times the account average of 51.61.",
+      "consequence": "Check lead quality first. If it is not better, cap it and move budget.",
+      "numbers": {
+        "cpa": 424.11,
+        "ratio": 8.2,
+        "account_cpa": 51.61,
+        "cost": 7634,
+        "conversions": 18
+      },
+      "id": "F3"
+    },
+    {
+      "check": "spend_without_conversions",
+      "severity": "high",
+      "subject": "video_awareness_fr",
+      "fact": "Spent 3242 with 0 conversions; the account pays 51.61 per conversion.",
+      "consequence": "Either the goal is not a conversion and should be judged on another metric, or the money is lost.",
+      "numbers": {
+        "cost": 3242,
+        "account_cpa": 51.61
+      },
+      "id": "F4"
+    },
+    {
+      "check": "search_terms_without_conversions",
+      "severity": "high",
+      "subject": "search terms",
+      "fact": "5 terms spent 4180 with 0 conversions, 18% of the search term spend in the export: cloud computing course (1450); cloud computing jobs (980); free cloud storage (720); free gpu for students (620); what is a gpu (410).",
+      "consequence": "Read the list by meaning, then add negatives. Do not block a term only because it is new.",
+      "numbers": {
+        "terms": 5,
+        "cost": 4180,
+        "share_percent": 18
+      },
+      "id": "F5"
+    },
+    {
+      "check": "quiet_conversion_action",
+      "severity": "high",
+      "subject": "demo_booked",
+      "fact": "Primary action, last recorded on 2026-05-08, 53 days before the end of the export.",
+      "consequence": "Bidding may still optimise towards it. Test the tag, then fix it or make it secondary.",
+      "numbers": {
+        "days_quiet": 53,
+        "last_recorded": "2026-05-08"
+      },
+      "id": "F6"
+    },
+    {
+      "check": "brand_flatters_the_average",
+      "severity": "medium",
+      "subject": "brand search",
+      "fact": "Brand terms bring 54% of search conversions. Search costs 60.58 per conversion with brand and 122.74 without it.",
+      "consequence": "Report the two separately and set targets on the figure without brand.",
+      "numbers": {
+        "brand_share_percent": 54,
+        "cpa_all": 60.58,
+        "cpa_non_brand": 122.74
+      },
+      "id": "F7"
+    },
+    {
+      "check": "creative_fatigue",
+      "severity": "medium",
+      "subject": "social_prospecting_dach / static_benchmark_v1",
+      "fact": "Click-through rate fell 42%: 1.18% in the first 14 days, 0.68% in the last 14.",
+      "consequence": "Brief a new version of the same idea before switching the ad off.",
+      "numbers": {
+        "drop_percent": 42,
+        "ctr_first": 1.18,
+        "ctr_last": 0.68
+      },
+      "id": "F8"
+    },
+    {
+      "check": "limited_by_budget",
+      "severity": "opportunity",
+      "subject": "search_core_de",
+      "fact": "Hit its daily budget on 60 of 60 days at 50.05 per conversion (account: 51.61).",
+      "consequence": "Raise the budget in steps and watch the marginal cost, not the average.",
+      "numbers": {
+        "capped_days": 60,
+        "days": 60,
+        "cpa": 50.05,
+        "account_cpa": 51.61
+      },
+      "id": "F9"
+    }
+  ],
+  "not_checked": []
+}

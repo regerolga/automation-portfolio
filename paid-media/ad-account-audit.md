@@ -18,5 +18,6 @@ An audit in two documents, run the same way every time so audits stay comparable
 
 ## Files
 
+- [`ad-account-audit-template`](ad-account-audit-template/README.md): step 2 as working code. Export in, checked findings and a draft out, with a synthetic account and tests
 - [`skills/ad-account-audit`](skills/ad-account-audit/SKILL.md): the full method, including the document structure, browser collection tricks and the Meta kill/scale module
 - Tracking checks for step 2: [`tracking-qa`](../analytics-tracking/skills/tracking-qa/SKILL.md)

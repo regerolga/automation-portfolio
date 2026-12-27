@@ -17,7 +17,7 @@ Everything was built for an employer or clients, so company names, account data 
 | | [Testing ChatGPT Ads](paid-media/chatgpt-ads-test.md) | An early test of a new channel: setup, pixel traps, how to read the result |
 | **Paid media** | [Cross-channel spend pacing](paid-media/spend-pacing.md) | Daily month-to-date spend across four platforms, one sheet and one email |
 | | [Campaign change log](paid-media/campaign-change-log.md) | Every budget, bid and tracking change logged, then shown next to KPI shifts |
-| | [Ad account audit](paid-media/ad-account-audit.md) | A repeatable audit with findings ranked by severity |
+| | [Ad account audit](paid-media/ad-account-audit.md) | **Working template with tests:** export in, findings by severity, and a draft in which every number is checked |
 | | [Landing pages for local services](paid-media/local-service-landing.md) | A one-file page built outside the client's stack: tracking, legal basics, QA script and a test rule for small budgets |
 | | [Competitor conquesting playbook](paid-media/competitor-conquesting.md) | 14 tactics ranked by effect, cost and risk, where the line is, plus a [hack bank](paid-media/hack-bank.md) |
 | | [Market-relative watchdog (Apps Script)](paid-media/market-watchdog.md) | **Working template with tests:** each market × concept against its own market, daily, with a monthly concept pick |
